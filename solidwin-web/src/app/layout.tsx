@@ -1,7 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ThemeStyleInjector } from "@/components/theme/ThemeStyleInjector";
+import { ThemeSyncClient } from "@/components/theme/ThemeSyncClient";
 import { FloatingAssistant } from "@/features/chat/FloatingAssistant";
 import { siteConfig } from "@/lib/site-config";
 import "@/styles/global.css";
@@ -43,7 +46,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
+      <head>
+        <Suspense fallback={null}>
+          <ThemeStyleInjector />
+        </Suspense>
+      </head>
       <body>
+        <ThemeSyncClient />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

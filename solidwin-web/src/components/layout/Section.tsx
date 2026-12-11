@@ -1,12 +1,12 @@
 import clsx from "clsx";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "./Container";
 import styles from "./Section.module.css";
 
 interface SectionProps {
   /** Heading id; also used for `aria-labelledby`. */
-  id: string;
+  id?: string;
   title: string;
   eyebrow?: string;
   description?: string;
@@ -15,12 +15,15 @@ interface SectionProps {
 }
 
 export function Section({ id, title, eyebrow, description, children, className }: SectionProps) {
+  const autoId = useId();
+  const headingId = id ?? autoId;
+
   return (
-    <section aria-labelledby={id} className={clsx(styles.section, className)}>
+    <section aria-labelledby={headingId} className={clsx(styles.section, className)}>
       <Container>
         <header className={styles.header}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h2 id={id} className={styles.title}>
+          <h2 id={headingId} className={styles.title}>
             {title}
           </h2>
           {description && <p className={styles.description}>{description}</p>}

@@ -1,105 +1,75 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { CtaBand } from "@/components/layout/CtaBand";
-import { Hero } from "@/components/layout/Hero";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { quoteHref } from "@/lib/site-config";
-import styles from "./precast.module.css";
+import { ProductQuoteGrid, type CatalogCardItem } from "@/components/divisions/ProductQuoteGrid";
 
 export const metadata: Metadata = {
-  title: "Precast Concrete (Future Division)",
-  description:
-    "Modular structural and architectural precast elements, prestressed beams, wall panels and custom moulds.",
+  title: "Cement Blocks | Solidwin Precast Concrete",
+  description: "Factory-cured hollow, partition, and solid cement blocks for residential and commercial masonry.",
 };
 
-const PLANNED_ELEMENTS = [
+const CEMENT_BLOCKS: readonly CatalogCardItem[] = [
   {
-    title: "Prestressed Hollow-Core Slabs",
-    desc: "Long-span floor and roof decking engineered for rapid assembly and superior load-bearing capacity.",
-    status: "Tooling in progress",
+    id: "pc-hollow-blocks",
+    name: "Hollow blocks",
+    description: "Dimensions and availability to confirm • Standard 100mm, 150mm & 200mm load-bearing units.",
+    division: "Precast Concrete",
+    unit: "blocks",
+    defaultQty: 500,
+    specs: "High-density vibro-compacted hollow masonry units",
+    image: {
+      src: "/images/hardware/cement-adhesive-pallets.jpg",
+      alt: "Solidwin Hollow Cement Blocks on pallets",
+    },
   },
   {
-    title: "Precast Columns & Beams",
-    desc: "High-strength factory-cured structural members designed to reduce on-site formwork and curing delays.",
-    status: "Specification stage",
+    id: "pc-partition-blocks",
+    name: "Partition blocks",
+    description: "Dimensions and availability to confirm • Lightweight internal non-load-bearing walling.",
+    division: "Precast Concrete",
+    unit: "blocks",
+    defaultQty: 500,
+    specs: "100mm precision-molded partition blocks",
+    image: {
+      src: "/images/hardware/warehouse-delivery-truck.jpg",
+      alt: "Solidwin Partition Blocks yard supply",
+    },
   },
   {
-    title: "Architectural Cladding Panels",
-    desc: "Custom decorative and insulated exterior wall panels available in sandblasted and exposed aggregate finishes.",
-    status: "Tooling in progress",
-  },
-  {
-    title: "Precast Culverts & Drainage",
-    desc: "Standard box culverts, retaining wall units, and utility channels for municipal infrastructure.",
-    status: "Specification stage",
+    id: "pc-solid-blocks",
+    name: "Solid blocks",
+    description: "Dimensions and availability to confirm • Heavy-duty solid core for structural retaining walls.",
+    division: "Precast Concrete",
+    unit: "blocks",
+    defaultQty: 500,
+    specs: "150mm / 200mm high-compressive solid concrete blocks",
+    image: {
+      src: "/images/hardware/storefront-signboard-paved.jpg",
+      alt: "Solidwin Solid Concrete Blocks",
+    },
   },
 ];
 
-export default function PrecastDivisionPage() {
+export default function PrecastCementBlocksPage() {
   return (
-    <>
-      <Hero
-        eyebrow="Future Division • Modular Engineering"
-        title="Precast concrete solutions"
-        description="Factory-engineered structural and architectural precast elements designed for rapid on-site assembly and precision tolerances."
-        image={{
-          src: "/images/service-industrial.jpg",
-          alt: "Precast concrete manufacturing plant",
-        }}
-        actions={
-          <>
-            <Button href={quoteHref} withArrow>
-              Register Early Project Interest
-            </Button>
-            <Button href="/divisions/ready-mix" variant="outline" withArrow>
-              Explore Ready-Mix
-            </Button>
-          </>
-        }
-      />
+    <Section eyebrow="Solidwin Precast Concrete" title="Cement Blocks">
+      <Container>
+        <p style={{ color: "var(--color-text-muted)", marginBottom: "var(--space-6)", maxWidth: 640 }}>
+          Proposed product catalogue — confirm specifications and supply with Solidwin.
+        </p>
 
-      {/* Planned Product Architecture */}
-      <Section
-        id="precast-elements"
-        eyebrow="Product Roadmap"
-        title="Forthcoming precast catalogue"
-        description="Our dedicated precast casting yard and steam-curing bays are currently being commissioned."
-      >
-        <div className={styles.grid}>
-          {PLANNED_ELEMENTS.map((elem) => (
-            <div key={elem.title} className={styles.card}>
-              <div className={styles.badge}>{elem.status}</div>
-              <h3 className={styles.cardTitle}>{elem.title}</h3>
-              <p className={styles.cardDesc}>{elem.desc}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+        <ProductQuoteGrid items={CEMENT_BLOCKS} />
 
-      {/* Drawing Upload Workflow Notice */}
-      <Container className={styles.workflowContainer}>
-        <div className={styles.workflowBox}>
-          <div>
-            <Eyebrow inverse>Engineering Preparation</Eyebrow>
-            <h2 className={styles.workflowTitle}>CAD & BIM drawing upload workflow</h2>
-            <p className={styles.workflowText}>
-              The digital precast portal will allow structural engineers and contractors to upload DWG, DXF and IFC BIM models for automated reinforcement validation and casting schedules.
-            </p>
-            <p className={styles.workflowSub}>
-              Have an immediate requirement or structural drawings for upcoming bids? Contact our technical engineering team directly.
-            </p>
-          </div>
-          <div className={styles.workflowAction}>
-            <Button href={quoteHref} withArrow>
-              Submit Preliminary Drawings
-            </Button>
-          </div>
+        <div style={{ marginTop: "var(--space-7)", display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <Button href="/divisions/precast/bulk-orders" withArrow>
+            Request Bulk Order
+          </Button>
+          <Button href="/divisions/precast/paving-blocks" variant="outline" withArrow>
+            View Paving Blocks
+          </Button>
         </div>
       </Container>
-
-      <CtaBand />
-    </>
+    </Section>
   );
 }

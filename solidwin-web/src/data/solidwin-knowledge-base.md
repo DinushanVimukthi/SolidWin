@@ -1,7 +1,7 @@
 # Solidwin Holdings — Corporate Engineering & Technical Knowledge Base
 **Classification:** Official Corporate Data & AI Context
 **System Scope:** Multi-Division Construction, Certified Ready-Mix Concrete, Hardware & Equipment Rentals
-**Last Synced:** 2026-11-12T18:28:01.339Z
+**Last Synced:** 2026-12-11T18:49:39.444Z
 **Sync Cycle:** Every 5 minutes from active system database
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Company Executive Overview & Profile
 - **Company Name:** Solidwin Holdings PLC
 - **Tagline:** Building stronger spaces
-- **Description:** Solidwin delivers construction services, ready-mix concrete, and hardware supply with blocks, pavers and equipment rental.
+- **Description:** Solidwin delivers construction services, ready-mix concrete, hardware supply, and precast concrete products.
 - **Operating Regions:** Sri Lanka, UAE, and GCC regional infrastructure corridors.
 - **Trade Counter & Hotline:** 036 225 0660
 - **WhatsApp Dispatch:** +18005557654

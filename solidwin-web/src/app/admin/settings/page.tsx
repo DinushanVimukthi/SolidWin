@@ -15,8 +15,12 @@ import {
   UserPlus,
   X,
   Lock,
+  Palette,
+  LayoutTemplate,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { ThemeCustomizerPanel } from "@/components/admin/ThemeCustomizerPanel";
+import { HomeContentEditorPanel } from "@/components/admin/HomeContentEditorPanel";
 import styles from "../admin.module.css";
 
 interface TeamMember {
@@ -132,7 +136,7 @@ function getInitialTeam(): TeamMember[] {
 }
 
 export default function GenericSettingsPage() {
-  const [activeTab, setActiveTab] = useState<"general" | "routing" | "team" | "security">("general");
+  const [activeTab, setActiveTab] = useState<"general" | "theme" | "home" | "routing" | "team" | "security">("general");
   const [config, setConfig] = useState<WorkspaceConfig>(getInitialConfig);
   const [team, setTeam] = useState<TeamMember[]>(getInitialTeam);
   const [notification, setNotification] = useState<string | null>(null);
@@ -254,6 +258,48 @@ export default function GenericSettingsPage() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab("theme")}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "8px 16px",
+                borderRadius: 6,
+                border: "none",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: "pointer",
+                background: activeTab === "theme" ? "#ffffff" : "transparent",
+                color: activeTab === "theme" ? "#310e54" : "#64748b",
+                boxShadow: activeTab === "theme" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
+              }}
+            >
+              <Palette size={15} />
+              <span>Theme &amp; Branding</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("home")}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "8px 16px",
+                borderRadius: 6,
+                border: "none",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: "pointer",
+                background: activeTab === "home" ? "#ffffff" : "transparent",
+                color: activeTab === "home" ? "#310e54" : "#64748b",
+                boxShadow: activeTab === "home" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
+              }}
+            >
+              <LayoutTemplate size={15} />
+              <span>Home &amp; Carousel</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab("routing")}
               style={{
                 display: "inline-flex",
@@ -317,7 +363,7 @@ export default function GenericSettingsPage() {
             </button>
           </div>
 
-          {activeTab !== "team" && (
+          {activeTab !== "team" && activeTab !== "theme" && activeTab !== "home" && (
             <button
               type="button"
               onClick={handleSaveConfig}
@@ -800,6 +846,12 @@ export default function GenericSettingsPage() {
             </div>
           </form>
         )}
+
+        {/* TAB 2B: Theme & Branding */}
+        {activeTab === "theme" && <ThemeCustomizerPanel onNotify={showNotify} />}
+
+        {/* TAB 2C: Home & Carousel */}
+        {activeTab === "home" && <HomeContentEditorPanel onNotify={showNotify} />}
 
         {/* Modal: Invite Team Member */}
         {isInviteModalOpen && (

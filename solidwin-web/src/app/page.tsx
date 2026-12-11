@@ -1,43 +1,25 @@
 import type { Metadata } from "next";
-import { CardGrid } from "@/components/layout/CardGrid";
-import { CtaBand } from "@/components/layout/CtaBand";
-import { Hero } from "@/components/layout/Hero";
-import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { FeaturedHeroCarousel } from "@/components/home/FeaturedHeroCarousel";
+import { BusinessDivisionsSection } from "@/components/home/BusinessDivisionsSection";
 import { QuickLinksBand } from "@/components/home/QuickLinksBand";
+import { CardGrid } from "@/components/layout/CardGrid";
+import { Section } from "@/components/layout/Section";
+import { Card } from "@/components/ui/Card";
 import { constructionServices } from "@/data/divisions";
-import { quoteHref } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: { absolute: "Solidwin | Construction, Ready-Mix & Hardware" },
+  title: { absolute: "Solidwin | Construction, Ready-Mix, Hardware & Precast" },
   description:
-    "Solidwin delivers construction services, ready-mix concrete, and hardware supply with blocks, pavers and equipment rental.",
+    "Solidwin delivers construction services, ready-mix concrete, hardware supply, and precast concrete products.",
 };
 
 export default function HomePage() {
   return (
     <>
-      <Hero
-        eyebrow="Construction Services • From concept to completion"
-        title="Built around your vision."
-        description="Quality construction for homes, businesses and industries—built safely, delivered on time."
-        image={{
-          src: "/images/hero-construction.jpg",
-          alt: "Site team reviewing plans on a high-rise construction site",
-        }}
-        actions={
-          <>
-            <Button href={quoteHref} withArrow>
-              Discuss Your Project
-            </Button>
-            <Button href="/projects" variant="outline" withArrow>
-              View Projects
-            </Button>
-          </>
-        }
-      />
+      {/* 1. Featured Project Split Hero Carousel */}
+      <FeaturedHeroCarousel />
 
+      {/* 2. Construction for every sector */}
       <Section id="services-title" eyebrow="What we build" title="Construction for every sector">
         <CardGrid>
           {constructionServices.map((s) => (
@@ -48,10 +30,11 @@ export default function HomePage() {
         </CardGrid>
       </Section>
 
-      {/* Quick Project Tools Band (Explore Projects, Block Calculator, Request a Quote) */}
+      {/* 3. Quick Project Tools Band */}
       <QuickLinksBand />
 
-      <CtaBand />
+      {/* 4. Our business divisions (Admin-configurable) */}
+      <BusinessDivisionsSection />
     </>
   );
 }

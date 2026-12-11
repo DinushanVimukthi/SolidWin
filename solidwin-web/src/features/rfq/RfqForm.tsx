@@ -10,7 +10,11 @@ import { FileUpload } from "@/components/ui/FileUpload";
 import { rfqSchema, type RfqInput } from "./schema";
 import styles from "./RfqForm.module.css";
 
-function RfqFormInternal() {
+interface RfqFormProps {
+  defaultDivision?: "construction" | "ready-mix" | "hardware";
+}
+
+function RfqFormInternal({ defaultDivision }: RfqFormProps) {
   const searchParams = useSearchParams();
 
   // Prefilled parameters from calculators or catalogue
@@ -21,7 +25,7 @@ function RfqFormInternal() {
   const paramShape = searchParams.get("shape");
 
   const [division, setDivision] = useState<"construction" | "ready-mix" | "hardware">(
-    paramService ?? "construction"
+    paramService ?? defaultDivision ?? "construction"
   );
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -286,10 +290,10 @@ function RfqFormInternal() {
   );
 }
 
-export function RfqForm() {
+export function RfqForm({ defaultDivision }: RfqFormProps) {
   return (
     <Suspense fallback={<div>Loading form...</div>}>
-      <RfqFormInternal />
+      <RfqFormInternal defaultDivision={defaultDivision} />
     </Suspense>
   );
 }

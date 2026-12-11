@@ -3,11 +3,23 @@ export interface NavItem {
   href: string;
 }
 
+export type DivisionId = "construction" | "ready-mix" | "hardware" | "precast";
+
+export interface BusinessDivisionConfig {
+  id: DivisionId;
+  eyebrow: string;
+  name: string;
+  shortName: string;
+  basePath: string;
+  quoteHref: string;
+  subNav: readonly NavItem[];
+}
+
 export const siteConfig = {
   name: "Solidwin",
   tagline: "Building stronger spaces",
   description:
-    "Solidwin delivers construction services, ready-mix concrete, and hardware supply with blocks, pavers and equipment rental.",
+    "Solidwin delivers construction services, ready-mix concrete, hardware supply, and precast concrete products.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "+18005557654",
   tradeCounterPhone: "036 225 0660",
@@ -33,19 +45,91 @@ export const siteConfig = {
 } as const;
 
 export const primaryNav: readonly NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Divisions", href: "/divisions/construction" },
+  { label: "Divisions", href: "/divisions" },
   { label: "Projects", href: "/projects" },
   { label: "Resources", href: "/resources" },
   { label: "Contact", href: "/contact" },
 ];
 
+export const businessDivisions: readonly BusinessDivisionConfig[] = [
+  {
+    id: "construction",
+    eyebrow: "SOLIDWIN",
+    name: "CONSTRUCTION",
+    shortName: "Solidwin Construction",
+    basePath: "/divisions/construction",
+    quoteHref: "/divisions/construction/contact-us",
+    subNav: [
+      { label: "The Company", href: "/divisions/construction/the-company" },
+      { label: "Services", href: "/divisions/construction" },
+      { label: "Ongoing Projects", href: "/divisions/construction/ongoing-projects" },
+      { label: "Completed Projects", href: "/divisions/construction/completed-projects" },
+      { label: "Tech & Machinery", href: "/divisions/construction/tech-machinery" },
+      { label: "Contact Us", href: "/divisions/construction/contact-us" },
+    ],
+  },
+  {
+    id: "ready-mix",
+    eyebrow: "SOLIDWIN",
+    name: "READY-MIX CONCRETE",
+    shortName: "Solidwin Ready-Mix Concrete",
+    basePath: "/divisions/ready-mix",
+    quoteHref: "/divisions/ready-mix/get-a-quote",
+    subNav: [
+      { label: "Concrete Grades", href: "/divisions/ready-mix" },
+      { label: "Quality & Standards", href: "/divisions/ready-mix/quality-standards" },
+      { label: "Volume Calculator", href: "/divisions/ready-mix/volume-calculator" },
+      { label: "Delivery", href: "/divisions/ready-mix/delivery" },
+      { label: "Get a Quote", href: "/divisions/ready-mix/get-a-quote" },
+    ],
+  },
+  {
+    id: "hardware",
+    eyebrow: "SOLIDWIN",
+    name: "HARDWARE",
+    shortName: "Solidwin Hardware",
+    basePath: "/divisions/hardware",
+    quoteHref: "/divisions/hardware/order-quote",
+    subNav: [
+      { label: "Products", href: "/divisions/hardware" },
+      { label: "Order / Quote", href: "/divisions/hardware/order-quote" },
+      { label: "Visit Us", href: "/divisions/hardware/visit-us" },
+    ],
+  },
+  {
+    id: "precast",
+    eyebrow: "SOLIDWIN",
+    name: "PRECAST CONCRETE",
+    shortName: "Solidwin Precast Concrete",
+    basePath: "/divisions/precast",
+    quoteHref: "/divisions/precast/bulk-orders",
+    subNav: [
+      { label: "Paving Blocks", href: "/divisions/precast/paving-blocks" },
+      { label: "Cement Blocks", href: "/divisions/precast" },
+      { label: "Well Rings & Posts", href: "/divisions/precast/well-rings-posts" },
+      { label: "Bulk Orders", href: "/divisions/precast/bulk-orders" },
+      { label: "Contact Us", href: "/divisions/precast/contact-us" },
+    ],
+  },
+];
+
+export function detectActiveDivision(pathname?: string | null): BusinessDivisionConfig | null {
+  if (!pathname) return null;
+  for (const div of businessDivisions) {
+    if (pathname === div.basePath || pathname.startsWith(`${div.basePath}/`)) {
+      return div;
+    }
+  }
+  return null;
+}
+
 export const divisionNav: readonly NavItem[] = [
-  { label: "Construction Services", href: "/divisions/construction" },
-  { label: "Ready-Mix Concrete", href: "/divisions/ready-mix" },
-  { label: "Blocks & Pavers", href: "/divisions/hardware/blocks-pavers" },
-  { label: "Equipment Rentals", href: "/divisions/hardware/equipment" },
-  { label: "Precast Concrete (Coming Soon)", href: "/divisions/precast" },
+  { label: "Solidwin Construction", href: "/divisions/construction" },
+  { label: "Solidwin Ready-Mix Concrete", href: "/divisions/ready-mix" },
+  { label: "Solidwin Hardware", href: "/divisions/hardware" },
+  { label: "Solidwin Precast Concrete", href: "/divisions/precast" },
 ];
 
 export const exploreNav: readonly NavItem[] = [
