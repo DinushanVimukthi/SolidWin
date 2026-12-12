@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plus, Trash2, Check, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { AdminButton } from "@/components/admin/AdminButton";
 import { useConcreteGrades } from "@/lib/cms/concrete-store";
 import styles from "../../admin.module.css";
 
@@ -53,23 +54,14 @@ export default function AdminConcretePage() {
             Changes publish immediately to the Ready-Mix Concrete Grades table.
           </p>
           <div style={{ display: "flex", gap: 8 }}>
-            <button
-              type="button"
-              onClick={resetGrades}
-              className={styles.actionButton}
-              style={{ display: "flex", alignItems: "center", gap: 6 }}
-            >
+            <AdminButton variant="secondary" onClick={resetGrades}>
               <RotateCcw size={14} />
               <span>Reset Defaults</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAdd((v) => !v)}
-              className={styles.primaryActionButton}
-            >
+            </AdminButton>
+            <AdminButton variant="primary" onClick={() => setShowAdd((v) => !v)}>
               <Plus size={16} />
               <span>Add Custom Mix Grade</span>
-            </button>
+            </AdminButton>
           </div>
         </div>
 
@@ -121,12 +113,9 @@ export default function AdminConcretePage() {
                 style={{ width: "100%", padding: "8px 10px", borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}
               />
             </div>
-            <button
-              type="submit"
-              className={styles.primaryActionButton}
-            >
+            <AdminButton type="submit" variant="primary">
               Save Grade
-            </button>
+            </AdminButton>
           </form>
         )}
 
@@ -166,15 +155,14 @@ export default function AdminConcretePage() {
                     </td>
                     <td style={{ textAlign: "right" }}>
                       {grades.length > 1 && (
-                        <button
-                          type="button"
+                        <AdminButton
+                          variant="danger"
                           onClick={() => handleDelete(g.grade)}
-                          className={styles.actionButton}
-                          style={{ color: "#dc2626", borderColor: "#fecaca" }}
                           title={`Remove ${g.grade}`}
                         >
-                          <Trash2 size={14} />
-                        </button>
+                          <Trash2 size={15} />
+                          <span>Delete</span>
+                        </AdminButton>
                       )}
                     </td>
                   </tr>

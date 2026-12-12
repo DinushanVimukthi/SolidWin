@@ -15,6 +15,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { AdminButton } from "@/components/admin/AdminButton";
 import { useDocuments, type ManagedDocument } from "@/lib/cms/documents-store";
 import styles from "../../admin.module.css";
 
@@ -196,23 +197,14 @@ export default function AdminDocumentsPage() {
           </div>
 
           <div style={{ display: "flex", gap: 8 }}>
-            <button
-              type="button"
-              onClick={handleReset}
-              className={styles.actionButton}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-            >
+            <AdminButton variant="secondary" onClick={handleReset}>
               <RefreshCw size={14} />
               <span>Reset Standards</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleOpenAdd}
-              className={styles.primaryActionButton}
-            >
+            </AdminButton>
+            <AdminButton variant="primary" onClick={handleOpenAdd}>
               <UploadCloud size={16} />
               <span>Upload Document</span>
-            </button>
+            </AdminButton>
           </div>
         </div>
 
@@ -329,23 +321,22 @@ export default function AdminDocumentsPage() {
                           >
                             <Download size={14} />
                           </a>
-                          <button
-                            type="button"
+                          <AdminButton
+                            variant="secondary"
                             onClick={() => handleOpenEdit(doc)}
-                            className={styles.actionButton}
                             title="Edit Document"
                           >
-                            <Edit3 size={14} />
-                          </button>
-                          <button
-                            type="button"
+                            <Edit3 size={15} />
+                            <span>Edit</span>
+                          </AdminButton>
+                          <AdminButton
+                            variant="danger"
                             onClick={() => handleDelete(doc.id, doc.title)}
-                            className={styles.actionButton}
-                            style={{ color: "#dc2626" }}
                             title="Delete Document"
                           >
-                            <Trash2 size={14} />
-                          </button>
+                            <Trash2 size={15} />
+                            <span>Delete</span>
+                          </AdminButton>
                         </div>
                       </td>
                     </tr>
@@ -548,19 +539,12 @@ export default function AdminDocumentsPage() {
 
                 {/* Submit Actions */}
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 10 }}>
-                  <button
-                    type="button"
-                    onClick={() => setIsModalOpen(false)}
-                    className={styles.actionButton}
-                  >
+                  <AdminButton variant="secondary" onClick={() => setIsModalOpen(false)}>
                     Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className={styles.primaryActionButton}
-                  >
+                  </AdminButton>
+                  <AdminButton type="submit" variant="primary">
                     {editingId ? "Save Document Changes" : "Publish Document"}
-                  </button>
+                  </AdminButton>
                 </div>
               </form>
             </div>

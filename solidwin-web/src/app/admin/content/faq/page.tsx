@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Plus, Edit3, Trash2, RotateCcw, X, Save } from "lucide-react";
 import { toast } from "sonner";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { AdminButton } from "@/components/admin/AdminButton";
 import { useFaqStore, type FaqKnowledgeItem } from "@/lib/cms/faq-store";
 import styles from "../../admin.module.css";
 
@@ -127,24 +128,22 @@ export default function AdminFaqPage() {
             </div>
 
             <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
-              <button
-                type="button"
-                className={styles.actionButton}
+              <AdminButton
+                variant="secondary"
                 onClick={handleReset}
                 title="Reset to default FAQ items"
               >
                 <RotateCcw size={15} />
                 <span>Reset Defaults</span>
-              </button>
+              </AdminButton>
 
-              <button
-                type="button"
-                className={styles.primaryActionButton}
+              <AdminButton
+                variant="primary"
                 onClick={openAddModal}
               >
                 <Plus size={16} />
                 <span>Add Knowledge Item</span>
-              </button>
+              </AdminButton>
             </div>
           </div>
 
@@ -195,34 +194,24 @@ export default function AdminFaqPage() {
                       </td>
                       <td>
                         <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end" }}>
-                          <button
-                            type="button"
-                            className={styles.actionButton}
+                          <AdminButton
+                            variant="secondary"
                             onClick={() => openEditModal(f)}
                             aria-label={`Edit ${f.topic}`}
                             title="Edit"
-                            style={{ minHeight: 36, padding: "8px 14px" }}
                           >
                             <Edit3 size={15} />
                             <span>Edit</span>
-                          </button>
-                          <button
-                            type="button"
-                            className={styles.actionButton}
+                          </AdminButton>
+                          <AdminButton
+                            variant="danger"
                             onClick={() => handleDelete(f)}
                             aria-label={`Delete ${f.topic}`}
                             title="Delete"
-                            style={{
-                              minHeight: 36,
-                              padding: "8px 14px",
-                              color: "#dc2626",
-                              borderColor: "#fecaca",
-                              background: "#fef2f2",
-                            }}
                           >
                             <Trash2 size={15} />
                             <span>Delete</span>
-                          </button>
+                          </AdminButton>
                         </div>
                       </td>
                     </tr>
@@ -359,17 +348,17 @@ export default function AdminFaqPage() {
                   marginTop: "0.25rem",
                 }}
               >
-                <button type="button" className={styles.actionButton} onClick={closeModal} disabled={saving}>
+                <AdminButton variant="secondary" onClick={closeModal} disabled={saving}>
                   Cancel
-                </button>
-                <button
+                </AdminButton>
+                <AdminButton
                   type="submit"
-                  className={styles.primaryActionButton}
+                  variant="primary"
                   disabled={saving}
                 >
                   <Save size={15} />
                   <span>{saving ? "Saving..." : editingId ? "Save Changes" : "Add Item"}</span>
-                </button>
+                </AdminButton>
               </div>
             </form>
           </div>

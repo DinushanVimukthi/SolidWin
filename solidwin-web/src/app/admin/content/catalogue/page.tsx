@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Plus, Trash2, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { AdminButton } from "@/components/admin/AdminButton";
 import { BLOCK_PAVER_PRODUCTS, EQUIPMENT_PRODUCTS } from "@/data/hardware";
 import {
   useCatalogueStore,
@@ -147,24 +148,15 @@ export default function AdminCataloguePage() {
           </div>
 
           <div style={{ display: "flex", gap: 8 }}>
-            <button
-              type="button"
-              onClick={handleReset}
-              className={styles.actionButton}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
-            >
+            <AdminButton variant="secondary" onClick={handleReset}>
               <RotateCcw size={14} />
               <span>Reset Defaults</span>
-            </button>
+            </AdminButton>
             {activeTab !== "inventory" && (
-              <button
-                type="button"
-                onClick={() => setShowAdd((v) => !v)}
-                className={styles.primaryActionButton}
-              >
+              <AdminButton variant="primary" onClick={() => setShowAdd((v) => !v)}>
                 <Plus size={15} />
                 <span>Add Item</span>
-              </button>
+              </AdminButton>
             )}
           </div>
         </div>
@@ -230,12 +222,9 @@ export default function AdminCataloguePage() {
                 style={{ width: "100%", padding: "8px 10px", borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}
               />
             </div>
-            <button
-              type="submit"
-              className={styles.primaryActionButton}
-            >
+            <AdminButton type="submit" variant="primary">
               Save Item
-            </button>
+            </AdminButton>
           </form>
         )}
 
@@ -266,14 +255,14 @@ export default function AdminCataloguePage() {
                           <td style={{ color: "#475569", maxWidth: 420 }}>{item.description}</td>
                           <td style={{ textAlign: "right" }}>
                             {data.constructionFleet.length > 1 && (
-                              <button
-                                type="button"
+                              <AdminButton
+                                variant="danger"
                                 onClick={() => handleDelete(item.id)}
-                                className={styles.actionButton}
-                                style={{ color: "#dc2626", borderColor: "#fecaca" }}
+                                title="Delete"
                               >
-                                <Trash2 size={14} />
-                              </button>
+                                <Trash2 size={15} />
+                                <span>Delete</span>
+                              </AdminButton>
                             )}
                           </td>
                         </tr>
@@ -294,14 +283,14 @@ export default function AdminCataloguePage() {
                           </td>
                           <td style={{ textAlign: "right" }}>
                             {data[activeTab].length > 1 && (
-                              <button
-                                type="button"
+                              <AdminButton
+                                variant="danger"
                                 onClick={() => handleDelete(item.id)}
-                                className={styles.actionButton}
-                                style={{ color: "#dc2626", borderColor: "#fecaca" }}
+                                title="Delete"
                               >
-                                <Trash2 size={14} />
-                              </button>
+                                <Trash2 size={15} />
+                                <span>Delete</span>
+                              </AdminButton>
                             )}
                           </td>
                         </tr>

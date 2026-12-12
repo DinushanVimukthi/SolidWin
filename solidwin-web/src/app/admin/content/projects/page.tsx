@@ -17,6 +17,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { AdminButton } from "@/components/admin/AdminButton";
 import { useProjects } from "@/lib/cms/projects-store";
 import { ImageUploadCropper } from "@/components/admin/ImageUploadCropper";
 import type { ProjectItem, ProjectSector } from "@/data/projects";
@@ -401,24 +402,18 @@ export default function AdminProjectsPage() {
 
             {/* Action Buttons: Reset & Add */}
             <div style={{ display: "flex", gap: 8, marginLeft: "auto" }}>
-              <button
-                type="button"
+              <AdminButton
+                variant="secondary"
                 onClick={handleReset}
-                className={styles.actionButton}
-                style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
                 title="Reset to default projects"
               >
                 <RefreshCw size={14} />
                 <span>Reset</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleOpenAdd}
-                className={styles.primaryActionButton}
-              >
+              </AdminButton>
+              <AdminButton variant="primary" onClick={handleOpenAdd}>
                 <Plus size={16} />
                 <span>Add New Project</span>
-              </button>
+              </AdminButton>
             </div>
           </div>
         </div>
@@ -514,32 +509,31 @@ export default function AdminProjectsPage() {
                       </td>
                       <td>
                         <div style={{ display: "flex", gap: 6, justifyContent: "flex-end" }}>
-                          <Link
+                          <AdminButton
                             href={`/projects/${proj.slug}`}
                             target="_blank"
-                            className={styles.actionButton}
+                            variant="secondary"
                             title="Preview on Public Website"
-                            style={{ display: "inline-flex", alignItems: "center" }}
                           >
-                            <Eye size={14} />
-                          </Link>
-                          <button
-                            type="button"
+                            <Eye size={15} />
+                            <span>View</span>
+                          </AdminButton>
+                          <AdminButton
+                            variant="secondary"
                             onClick={() => handleOpenEdit(proj)}
-                            className={styles.actionButton}
                             title="Edit Project"
                           >
-                            <Edit3 size={14} />
-                          </button>
-                          <button
-                            type="button"
+                            <Edit3 size={15} />
+                            <span>Edit</span>
+                          </AdminButton>
+                          <AdminButton
+                            variant="danger"
                             onClick={() => handleDelete(proj.slug, proj.title)}
-                            className={styles.actionButton}
-                            style={{ color: "#dc2626" }}
                             title="Delete Project"
                           >
-                            <Trash2 size={14} />
-                          </button>
+                            <Trash2 size={15} />
+                            <span>Delete</span>
+                          </AdminButton>
                         </div>
                       </td>
                     </tr>
@@ -1003,19 +997,12 @@ export default function AdminProjectsPage() {
 
                 {/* Submit Actions */}
                 <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 10 }}>
-                  <button
-                    type="button"
-                    onClick={() => setIsModalOpen(false)}
-                    className={styles.actionButton}
-                  >
+                  <AdminButton variant="secondary" onClick={() => setIsModalOpen(false)}>
                     Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className={styles.primaryActionButton}
-                  >
+                  </AdminButton>
+                  <AdminButton type="submit" variant="primary">
                     {editingSlug ? "Save Project Changes" : "Publish to Portfolio"}
-                  </button>
+                  </AdminButton>
                 </div>
               </form>
             </div>
