@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2, Check, RotateCcw } from "lucide-react";
+import { toast } from "sonner";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { useConcreteGrades } from "@/lib/cms/concrete-store";
 import styles from "../../admin.module.css";
@@ -30,11 +31,13 @@ export default function AdminConcretePage() {
     setGrade("");
     setApplications("");
     setShowAdd(false);
+    toast.success(`Concrete grade ${grade.trim().toUpperCase()} added!`);
   };
 
   const handleDelete = (code: string) => {
     if (grades.length <= 1) return;
     updateGrades(grades.filter((g) => g.grade !== code));
+    toast.success(`Concrete grade ${code} removed.`);
   };
 
   return (

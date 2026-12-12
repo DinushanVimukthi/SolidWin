@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { Toaster } from "sonner";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ThemeStyleInjector } from "@/components/theme/ThemeStyleInjector";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <ThemeSyncClient />
+        <Toaster position="top-right" richColors closeButton />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

@@ -34,7 +34,7 @@ interface RecentInquiriesSectionProps {
   onAddNote: (id: string, note: string) => Promise<void>;
 }
 
-type FilterTab = "all" | "new" | "urgent" | "ready_mix" | "construction" | "hardware";
+type FilterTab = "all" | "new" | "in_review" | "quoted";
 
 function formatRelativeTime(isoDate?: string): string {
   if (!isoDate) return "Recently";
@@ -135,37 +135,10 @@ export function RecentInquiriesSection({
   // Filtered inquiries
   const filteredInquiries = useMemo(() => {
     return inquiries.filter((inq) => {
-      // Tab filter
       if (activeTab === "new" && inq.status !== "new") return false;
-      if (
-        activeTab === "urgent" &&
-        inq.priority !== "urgent" &&
-        inq.priority !== "high"
-      ) {
-        return false;
-      }
-      if (
-        activeTab === "ready_mix" &&
-        !inq.division?.toLowerCase().includes("ready") &&
-        !inq.division?.toLowerCase().includes("mix")
-      ) {
-        return false;
-      }
-      if (
-        activeTab === "construction" &&
-        !inq.division?.toLowerCase().includes("construct")
-      ) {
-        return false;
-      }
-      if (
-        activeTab === "hardware" &&
-        !inq.division?.toLowerCase().includes("hardw") &&
-        !inq.division?.toLowerCase().includes("block")
-      ) {
-        return false;
-      }
+      if (activeTab === "in_review" && inq.status !== "in_review") return false;
+      if (activeTab === "quoted" && inq.status !== "quoted") return false;
 
-      // Search query filter
       if (!search.trim()) return true;
       const q = search.toLowerCase();
       return (
@@ -242,56 +215,26 @@ export function RecentInquiriesSection({
       <div className={styles.header}>
         <div className={styles.headerTop}>
           <div className={styles.titleArea}>
-            <div className={styles.titleRow}>
-              <h2 className={styles.cardTitle}>Recent Inquiries &amp; RFQs</h2>
-              <span className={styles.liveBadge}>
-                <span className={styles.liveDot} />
-                Live Stream
-              </span>
-            </div>
+            <h2 className={styles.cardTitle}>Recent Inquiries &amp; RFQs</h2>
             <p className={styles.cardSubtitle}>
-              Multi-channel lead capture from website, calculators &amp; AI assistant
+              Latest leads from website forms, calculators, and assistant
             </p>
           </div>
 
           <Link href="/admin/inquiries" className={styles.viewAllLink}>
-            <span>View All Board ({totalCount})</span>
+            <span>View All ({totalCount})</span>
             <ChevronRight size={15} />
           </Link>
         </div>
-
-        {/* Live Operational Stats Bar */}
-        <div className={styles.statsBar}>
-          <div className={styles.statPill}>
-            <span>Active Pipeline:</span>
-            <span className={styles.statPillStrong}>{totalCount} leads</span>
-          </div>
-
-          {urgentCount > 0 && (
-            <div className={`${styles.statPill} ${styles.statUrgent}`}>
-              <AlertCircle size={13} />
-              <span>Priority Action:</span>
-              <span className={styles.statPillStrong}>{urgentCount} urgent</span>
-            </div>
-          )}
-
-          {pipelineSum > 0 && (
-            <div className={`${styles.statPill} ${styles.statPipeline}`}>
-              <DollarSign size={13} />
-              <span>Est. Pipeline Value:</span>
-              <span className={styles.statPillStrong}>{formatAED(pipelineSum)}</span>
-            </div>
-          )}
-        </div>
       </div>
 
-      {/* Interactive Filter & Search Toolbar */}
+      {/* Simple Filter & Search Toolbar */}
       <div className={styles.toolbar}>
         <div className={styles.searchBox}>
           <Search size={14} color="#94a3b8" />
           <input
             type="text"
-            placeholder="Search by client, email, phone or scope..."
+            placeholder="Search client or scope..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className={styles.searchInput}
@@ -307,61 +250,34 @@ export function RecentInquiriesSection({
           )}
         </div>
 
-        {/* Segmented Filter Tabs */}
         <div className={styles.filterTabs}>
           <button
             type="button"
-            className={`${styles.filterTab} ${
-              activeTab === "all" ? styles.filterTabActive : ""
-            }`}
+            className={`${styles.filterTab} ${activeTab === "all" ? styles.filterTabActive : ""}`}
             onClick={() => setActiveTab("all")}
           >
-            All Leads ({totalCount})
+            All ({totalCount})
           </button>
           <button
             type="button"
-            className={`${styles.filterTab} ${
-              activeTab === "new" ? styles.filterTabActive : ""
-            }`}
+            className={`${styles.filterTab} ${activeTab === "new" ? styles.filterTabActive : ""}`}
             onClick={() => setActiveTab("new")}
           >
-            Needs Action ({inquiries.filter((i) => i.status === "new").length})
+            New ({inquiries.filter((i) => i.status === "new").length})
           </button>
           <button
             type="button"
-            className={`${styles.filterTab} ${
-              activeTab === "urgent" ? styles.filterTabActive : ""
-            }`}
-            onClick={() => setActiveTab("urgent")}
+            className={`${styles.filterTab} ${activeTab === "in_review" ? styles.filterTabActive : ""}`}
+            onClick={() => setActiveTab("in_review")}
           >
-            Urgent / High ({urgentCount})
+            In Review ({inquiries.filter((i) => i.status === "in_review").length})
           </button>
           <button
             type="button"
-            className={`${styles.filterTab} ${
-              activeTab === "ready_mix" ? styles.filterTabActive : ""
-            }`}
-            onClick={() => setActiveTab("ready_mix")}
+            className={`${styles.filterTab} ${activeTab === "quoted" ? styles.filterTabActive : ""}`}
+            onClick={() => setActiveTab("quoted")}
           >
-            Ready-Mix
-          </button>
-          <button
-            type="button"
-            className={`${styles.filterTab} ${
-              activeTab === "construction" ? styles.filterTabActive : ""
-            }`}
-            onClick={() => setActiveTab("construction")}
-          >
-            Construction
-          </button>
-          <button
-            type="button"
-            className={`${styles.filterTab} ${
-              activeTab === "hardware" ? styles.filterTabActive : ""
-            }`}
-            onClick={() => setActiveTab("hardware")}
-          >
-            Hardware
+            Quoted ({inquiries.filter((i) => i.status === "quoted").length})
           </button>
         </div>
       </div>

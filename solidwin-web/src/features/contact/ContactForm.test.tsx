@@ -20,7 +20,7 @@ describe("ContactForm", () => {
   it("shows validation errors and does not submit empty input", async () => {
     const submitContact = vi.fn();
     const user = setup({ submitContact });
-    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+    await user.click(screen.getByRole("button", { name: /submit inquiry/i }));
     expect(await screen.findByText("Enter your name")).toBeInTheDocument();
     expect(submitContact).not.toHaveBeenCalled();
   });
@@ -29,7 +29,7 @@ describe("ContactForm", () => {
     const submitContact = vi.fn().mockResolvedValue({ ok: true, requestId: "x" });
     const user = setup({ submitContact });
     await fillValid(user);
-    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+    await user.click(screen.getByRole("button", { name: /submit inquiry/i }));
     await waitFor(() => expect(submitContact).toHaveBeenCalledTimes(1));
     expect(submitContact.mock.calls[0][0]).toMatchObject({
       name: "Jane Doe",
@@ -46,9 +46,9 @@ describe("ContactForm", () => {
       .mockResolvedValueOnce({ ok: true, requestId: "x" });
     const user = setup({ submitContact });
     await fillValid(user);
-    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+    await user.click(screen.getByRole("button", { name: /submit inquiry/i }));
     expect(await screen.findByText(/something went wrong/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /send enquiry/i }));
+    await user.click(screen.getByRole("button", { name: /submit inquiry/i }));
     await waitFor(() => expect(submitContact).toHaveBeenCalledTimes(2));
     expect(submitContact.mock.calls[1][0].requestId).toBe(submitContact.mock.calls[0][0].requestId);
   });

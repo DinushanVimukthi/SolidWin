@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useState, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextareaField, TextField, CheckboxField } from "@/components/ui/Field";
 import { mockInquiryService, type InquiryService } from "@/services/inquiry";
@@ -32,6 +33,8 @@ export function ContactForm({ service = mockInquiryService }: ContactFormProps) 
       name: "",
       email: "",
       phone: "",
+      company: "",
+      location: "",
       division: "",
       message: "",
       consent: true,
@@ -41,14 +44,32 @@ export function ContactForm({ service = mockInquiryService }: ContactFormProps) 
   const submit = async (values: ContactInput) => {
     setStatus("idle");
     requestId.current ??= crypto.randomUUID();
+    const enrichedMessage = [
+      values.company ? `Company: ${values.company}` : null,
+      values.location ? `Location: ${values.location}` : null,
+      values.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
     try {
-      const result = await service.submitContact({ ...values, requestId: requestId.current });
+      const result = await service.submitContact({
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        division: values.division,
+        message: enrichedMessage,
+        consent: values.consent,
+        requestId: requestId.current,
+      });
       if (!result.ok) throw new Error("Submission rejected");
       setStatus("success");
+      toast.success("Enquiry received! Our team will respond shortly.");
       reset();
       requestId.current = null;
     } catch {
       setStatus("error");
+      toast.error("Something went wrong sending your enquiry. Please try again.");
     }
   };
 
@@ -56,16 +77,10 @@ export function ContactForm({ service = mockInquiryService }: ContactFormProps) 
 
   return (
     <form onSubmit={onSubmit} noValidate className={styles.form} aria-label="Contact form">
-      <div className={styles.header}>
-        <div className={styles.accentDash} aria-hidden="true" />
-        <h2 className={styles.title}>Get in touch</h2>
-        <p className={styles.subtitle}>Tell us about your project and how we can help.</p>
-      </div>
-
       <div className={styles.grid}>
         <TextField
           label="Full name"
-          placeholder="Your full name"
+          placeholder="Enter your name"
           autoComplete="name"
           required
           error={errors.name?.message}
@@ -74,7 +89,7 @@ export function ContactForm({ service = mockInquiryService }: ContactFormProps) 
 
         <TextField
           label="Email address"
-          placeholder="you@company.com"
+          placeholder="name@example.com"
           type="email"
           autoComplete="email"
           required
@@ -83,32 +98,46 @@ export function ContactForm({ service = mockInquiryService }: ContactFormProps) 
         />
 
         <TextField
-          label="Phone number (optional)"
-          placeholder="Your phone number"
+          label="Phone number"
+          placeholder="Enter phone number"
           type="tel"
           autoComplete="tel"
           error={errors.phone?.message}
           {...register("phone")}
         />
 
+        <TextField
+          label="Company (optional)"
+          placeholder="Company name"
+          autoComplete="organization"
+          error={errors.company?.message}
+          {...register("company")}
+        />
+
+        <TextField
+          label="Project / site location"
+          placeholder="Enter location"
+          error={errors.location?.message}
+          {...register("location")}
+        />
+
         <SelectField
-          label="Select a division"
-          required
+          label="Subject"
           error={errors.division?.message}
           {...register("division")}
         >
-          <option value="">Choose a division</option>
-          <option value="Construction Services">Construction Services</option>
-          <option value="Ready-Mix Concrete">Ready-Mix Concrete</option>
-          <option value="Blocks & Pavers">Blocks &amp; Pavers</option>
-          <option value="Equipment Rental">Equipment Rental</option>
-          <option value="General Enquiry">General Enquiry</option>
+          <option value="">Select inquiry type</option>
+          <option value="Construction Services">Project enquiries — Construction</option>
+          <option value="Ready-Mix Concrete">Materials — Ready-Mix Concrete</option>
+          <option value="Precast Concrete">Materials — Precast &amp; Blocks</option>
+          <option value="Hardware & Equipment">Hardware &amp; Equipment</option>
+          <option value="Technical Guidance">Technical guidance</option>
         </SelectField>
       </div>
 
       <TextareaField
-        label="Message"
-        placeholder="Tell us about your project or requirements..."
+        label="Message / requirements"
+        placeholder="Describe your project or product requirements"
         required
         rows={4}
         error={errors.message?.message}
@@ -118,24 +147,25 @@ export function ContactForm({ service = mockInquiryService }: ContactFormProps) 
       <CheckboxField
         label="I agree to be contacted about this enquiry."
         description="We will use your details to respond to your enquiry."
-        defaultChecked
         {...register("consent")}
       />
 
-      <div className={styles.actionRow}>
-        <Button type="submit" disabled={isSubmitting} withArrow size="md">
-          {isSubmitting ? "Sending..." : "Send Enquiry"}
+      <div className={styles.actions}>
+        <Button type="submit" disabled={isSubmitting} withArrow>
+          {isSubmitting ? "Submitting..." : "Submit inquiry"}
         </Button>
       </div>
 
-      <div aria-live="polite" className={styles.status}>
-        {status === "success" && (
-          <p className={styles.success}>Thank you. Your message has been received.</p>
-        )}
-        {status === "error" && (
-          <p className={styles.failure}>Something went wrong. Please try again.</p>
-        )}
-      </div>
+      {status === "success" && (
+        <p className={styles.notice} role="status">
+          Thank you—your enquiry has been received. Our team will respond shortly.
+        </p>
+      )}
+      {status === "error" && (
+        <p className={styles.errorNotice} role="alert">
+          Something went wrong sending your enquiry. Please try again.
+        </p>
+      )}
     </form>
   );
 }

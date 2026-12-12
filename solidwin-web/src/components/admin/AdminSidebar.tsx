@@ -13,7 +13,6 @@ import {
   Layers,
   Bot,
   Settings,
-  PhoneCall,
   Search,
   ExternalLink,
   LogOut,
@@ -57,7 +56,6 @@ const navGroups: NavGroup[] = [
     title: "PORTAL & INTEGRATIONS",
     items: [
       { label: "Workspace Settings", href: "/admin/settings", icon: Settings },
-      { label: "WhatsApp Dispatches", href: "/admin/settings/whatsapp", icon: PhoneCall },
     ],
   },
 ];

@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Flame, ChevronRight, ChevronDown, Globe } from "lucide-react";
-import { isFirebaseConfigured } from "@/lib/firebase/config";
+import { Bell, ChevronRight, Globe } from "lucide-react";
 import styles from "./AdminHeader.module.css";
 
 interface AdminHeaderProps {
@@ -13,7 +12,6 @@ interface AdminHeaderProps {
 
 export function AdminHeader({ title, description }: AdminHeaderProps) {
   const pathname = usePathname();
-  const firebaseReady = isFirebaseConfigured();
 
   // Extract breadcrumb label from pathname
   const segments = pathname.split("/").filter(Boolean);
@@ -39,13 +37,6 @@ export function AdminHeader({ title, description }: AdminHeaderProps) {
       </div>
 
       <div className={styles.right}>
-        {/* Firebase Status Badge */}
-        <Link href="/admin/settings" className={styles.statusBadge} title="Workspace Settings & Cloud Status">
-          <Flame size={14} className={firebaseReady ? styles.flameActive : styles.flameStandby} />
-          <span>Firebase</span>
-          <ChevronDown size={13} style={{ color: "#94a3b8", marginLeft: 2 }} />
-        </Link>
-
         {/* Public Website Link */}
         <Link href="/" className={styles.siteLink} target="_blank" title="Open Public Website">
           <Globe size={16} />

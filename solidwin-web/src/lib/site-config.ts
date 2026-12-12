@@ -55,6 +55,19 @@ export const primaryNav: readonly NavItem[] = [
 
 export const businessDivisions: readonly BusinessDivisionConfig[] = [
   {
+    id: "hardware",
+    eyebrow: "SOLIDWIN",
+    name: "HARDWARE",
+    shortName: "Solidwin Hardware",
+    basePath: "/divisions/hardware",
+    quoteHref: "/divisions/hardware/order-quote",
+    subNav: [
+      { label: "Products", href: "/divisions/hardware" },
+      { label: "Order / Quote", href: "/divisions/hardware/order-quote" },
+      { label: "Visit Us", href: "/divisions/hardware/visit-us" },
+    ],
+  },
+  {
     id: "construction",
     eyebrow: "SOLIDWIN",
     name: "CONSTRUCTION",
@@ -86,22 +99,9 @@ export const businessDivisions: readonly BusinessDivisionConfig[] = [
     ],
   },
   {
-    id: "hardware",
-    eyebrow: "SOLIDWIN",
-    name: "HARDWARE",
-    shortName: "Solidwin Hardware",
-    basePath: "/divisions/hardware",
-    quoteHref: "/divisions/hardware/order-quote",
-    subNav: [
-      { label: "Products", href: "/divisions/hardware" },
-      { label: "Order / Quote", href: "/divisions/hardware/order-quote" },
-      { label: "Visit Us", href: "/divisions/hardware/visit-us" },
-    ],
-  },
-  {
     id: "precast",
     eyebrow: "SOLIDWIN",
-    name: "PRECAST CONCRETE",
+    name: "PRECAST",
     shortName: "Solidwin Precast Concrete",
     basePath: "/divisions/precast",
     quoteHref: "/divisions/precast/bulk-orders",
@@ -126,9 +126,9 @@ export function detectActiveDivision(pathname?: string | null): BusinessDivision
 }
 
 export const divisionNav: readonly NavItem[] = [
+  { label: "Solidwin Hardware", href: "/divisions/hardware" },
   { label: "Solidwin Construction", href: "/divisions/construction" },
   { label: "Solidwin Ready-Mix Concrete", href: "/divisions/ready-mix" },
-  { label: "Solidwin Hardware", href: "/divisions/hardware" },
   { label: "Solidwin Precast Concrete", href: "/divisions/precast" },
 ];
 

@@ -42,7 +42,7 @@ export default function OngoingProjectsPage() {
       <p style={{ color: "var(--color-text-muted)", marginBottom: "var(--space-6)", maxWidth: 640 }}>
         Active builds currently under execution across our residential, commercial, and industrial engineering teams.
       </p>
-      <CardGrid>
+      <CardGrid columns={3}>
         {ONGOING.map((p) => (
           <Card key={p.id} title={p.title} image={p.image} href={p.href} linkLabel="Enquire">
             <div style={{ fontSize: 12, fontWeight: 700, color: "var(--color-accent-600)", marginBottom: 6 }}>

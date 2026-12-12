@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -84,8 +85,7 @@ export default function AdminProjectsPage() {
   const [notification, setNotification] = useState<string | null>(null);
 
   const showNotify = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
+    toast.success(msg);
   };
 
   const filteredProjects = projects.filter((p) => {
@@ -162,17 +162,17 @@ export default function AdminProjectsPage() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title.trim()) {
-      alert("Please provide a project title");
+      toast.error("Please provide a project title");
       return;
     }
 
     if (!formData.featuredImage) {
-      alert("Please upload a featured cover image for this project");
+      toast.error("Please upload a featured cover image for this project");
       return;
     }
 
     if (formData.hasBeforeAfter && (!formData.beforeImage || !formData.afterImage)) {
-      alert("Please upload both Before and After images for the transformation comparison slider");
+      toast.error("Please upload both Before and After images for the transformation comparison slider");
       return;
     }
 

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { RfqForm } from "@/features/rfq/RfqForm";
+import { ContactForm } from "@/features/contact/ContactForm";
+import { HowCanWeHelpCard } from "@/components/contact/HowCanWeHelpCard";
 
 export const metadata: Metadata = {
-  title: "Contact Construction | Solidwin Construction",
+  title: "Contact Us | Solidwin Construction",
   description: "Discuss residential, commercial, industrial, or turnkey design & build requirements with Solidwin Construction.",
 };
 
@@ -12,13 +13,32 @@ export default function ConstructionContactPage() {
   return (
     <Section
       eyebrow="Solidwin Construction"
-      title="Contact our construction team"
+      title="Contact Us"
+      description="Tell us what you need. Our team will review your request."
     >
       <Container>
-        <p style={{ color: "var(--color-text-muted)", marginBottom: "var(--space-6)", maxWidth: 620 }}>
-          Share your project scope, site location, and target timeline. Our engineering team will review your requirements and respond promptly.
-        </p>
-        <RfqForm defaultDivision="construction" />
+        <div
+          style={{
+            display: "grid",
+            gap: "var(--space-6)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            alignItems: "start",
+          }}
+        >
+          <div
+            style={{
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: "var(--radius-md)",
+              padding: "var(--space-6)",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <ContactForm />
+          </div>
+
+          <HowCanWeHelpCard />
+        </div>
       </Container>
     </Section>
   );

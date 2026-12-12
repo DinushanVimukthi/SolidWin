@@ -1,56 +1,53 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { Hero } from "@/components/layout/Hero";
+import { Section } from "@/components/layout/Section";
 import { RfqForm } from "@/features/rfq/RfqForm";
+import { RequestQuoteBasketSummary } from "@/features/rfq/RequestQuoteBasketSummary";
+import { HowCanWeHelpCard } from "@/components/contact/HowCanWeHelpCard";
 import styles from "./requestQuote.module.css";
 
 export const metadata: Metadata = {
-  title: "Request a Quote",
+  title: "Request a Quote | Solidwin",
   description:
-    "Request pricing for construction contracts, certified ready-mix concrete pours, and bulk masonry or equipment hire.",
+    "Review selected products and quantities, then send your request for a formal Solidwin quotation.",
 };
 
 export default function RequestQuotePage() {
   return (
-    <>
-      <Hero
-        eyebrow="Request For Quote"
-        title="Tell us what you're planning."
-        description="Share your project requirements, target pour dates, or bills of quantities for an itemised proposal from our engineering estimators."
-        image={{
-          src: "/images/service-turnkey.jpg",
-          alt: "Engineers reviewing technical drawings on site",
-        }}
-      />
+    <Section
+      id="request-quote-top"
+      title="Request a Quote"
+      description="Review selected products and quantities before sending your request."
+    >
+      <Container>
+        <RequestQuoteBasketSummary />
 
-      <Container className={styles.layout}>
-        <div className={styles.formCol}>
-          <RfqForm />
+        <div id="quote-details-form" style={{ marginBottom: "var(--space-5)" }}>
+          <h2 style={{ fontSize: "var(--text-xl)", fontWeight: 700, color: "var(--color-text)", margin: "0 0 6px" }}>
+            Your contact &amp; delivery details
+          </h2>
+          <p style={{ fontSize: 14, color: "var(--color-text-muted)", margin: 0 }}>
+            Tell us what you need. Our team will review your request.
+          </p>
         </div>
 
-        <aside className={styles.sidebarCol}>
-          <div className={styles.helpCard}>
-            <h3 className={styles.helpTitle}>Need immediate technical help?</h3>
-            <p className={styles.helpDesc}>
-              For urgent same-day concrete dispatch changes, plant accessibility inspections or emergency equipment breakdown hire:
-            </p>
-            <ul className={styles.helpList}>
-              <li>
-                <strong>Direct Dispatch Desk</strong>
-                <span>Available Mon-Sat from 07:00</span>
-              </li>
-              <li>
-                <strong>Technical Batching Consult</strong>
-                <span>Custom mix design & strength certification</span>
-              </li>
-              <li>
-                <strong>On-site Pour Coordinators</strong>
-                <span>Pump truck & staging inspections</span>
-              </li>
-            </ul>
+        <div className={styles.layout} style={{ padding: 0 }}>
+          <div
+            className={styles.formCol}
+            style={{
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: "var(--radius-md)",
+              padding: "var(--space-6)",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <RfqForm />
           </div>
-        </aside>
+
+          <HowCanWeHelpCard className={styles.sidebarCol} />
+        </div>
       </Container>
-    </>
+    </Section>
   );
 }

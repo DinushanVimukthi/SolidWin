@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { toast } from "sonner";
 import {
   UploadCloud,
   Crop,
@@ -56,7 +57,7 @@ export function ImageUploadCropper({
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      alert("Please select a valid image file (PNG, JPG, JPEG, WEBP)");
+      toast.error("Please select a valid image file (PNG, JPG, JPEG, WEBP)");
       return;
     }
 

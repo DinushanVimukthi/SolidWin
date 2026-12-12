@@ -1,53 +1,100 @@
 import type { Metadata } from "next";
-import { CardGrid } from "@/components/layout/CardGrid";
-import { CtaBand } from "@/components/layout/CtaBand";
-import { Hero } from "@/components/layout/Hero";
+import Image from "next/image";
+import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 import { companyValues } from "@/data/company";
-import { divisions } from "@/data/divisions";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "Learn about Solidwin, our values and our three integrated divisions.",
+  title: "About Solidwin",
+  description: "Building structures. Building trust. Learn about Solidwin's values and commitment to quality, safety, and partnership.",
 };
 
 export default function AboutPage() {
   return (
-    <>
-      <Hero
-        eyebrow="About Solidwin"
-        title="Building structures. Building trust."
-        description="Integrated construction, concrete and hardware solutions under one brand."
-        image={{ src: "/images/hero-construction.jpg", alt: "Site team on a construction project" }}
-      />
+    <Section id="about-solidwin" title="About Solidwin">
+      <Container>
+        <p style={{ color: "var(--color-text-muted)", marginBottom: "var(--space-6)", fontSize: "1.05rem" }}>
+          Building structures. Building trust.
+        </p>
 
-      <Section id="values-title" eyebrow="What we stand for" title="Built on clear values">
-        <CardGrid columns={3}>
-          {companyValues.map((v) => (
-            <Card key={v.id} title={v.title}>
-              {v.description}
-            </Card>
-          ))}
-        </CardGrid>
-      </Section>
+        <div
+          style={{
+            display: "grid",
+            gap: "var(--space-6)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            alignItems: "stretch",
+          }}
+        >
+          {/* Left: Construction Site Photo */}
+          <div
+            style={{
+              position: "relative",
+              minHeight: 340,
+              borderRadius: "var(--radius-md)",
+              overflow: "hidden",
+              border: "1px solid var(--color-border)",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <Image
+              src="/images/hero-construction.jpg"
+              alt="Engineers reviewing plans on a Solidwin construction site"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              style={{ objectFit: "cover" }}
+            />
+          </div>
 
-      <Section
-        id="integrated-title"
-        eyebrow="Capabilities"
-        title="Integrated solutions, one team"
-        description="Each division works with the others, from materials to completed structures."
-      >
-        <CardGrid columns={3}>
-          {divisions.map((d) => (
-            <Card key={d.id} title={d.title} href={d.href} linkLabel="Explore">
-              {d.description}
-            </Card>
-          ))}
-        </CardGrid>
-      </Section>
+          {/* Right: Values & Contact Card */}
+          <div
+            style={{
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: "var(--radius-md)",
+              padding: "var(--space-6)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              {companyValues.map((val, idx) => (
+                <div
+                  key={val.id}
+                  style={{
+                    padding: "16px 0",
+                    paddingTop: idx === 0 ? 0 : 16,
+                    borderBottom: "1px solid var(--color-border)",
+                  }}
+                >
+                  <h2
+                    style={{
+                      fontSize: 19,
+                      fontWeight: 700,
+                      color: "var(--color-primary-800)",
+                      margin: "0 0 6px",
+                    }}
+                  >
+                    {val.title}
+                  </h2>
+                  <p style={{ fontSize: 14.5, color: "var(--color-text-muted)", margin: 0 }}>
+                    {val.description}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-      <CtaBand />
-    </>
+            <div style={{ paddingTop: "var(--space-5)" }}>
+              <Button href="/contact" withArrow>
+                Contact our team
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </Section>
   );
 }

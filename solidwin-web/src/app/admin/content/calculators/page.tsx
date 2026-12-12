@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import { Check, RefreshCw, Save, Sparkles, Plus, Trash2 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import {
@@ -17,8 +18,7 @@ export default function AdminCalculatorsPage() {
   const [activeTab, setActiveTab] = useState<"blocks" | "plaster" | "paint" | "concrete">("blocks");
 
   const showNotify = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
+    toast.success(msg);
   };
 
   const handleSave = async (e: React.FormEvent) => {

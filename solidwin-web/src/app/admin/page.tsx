@@ -5,24 +5,22 @@ import Link from "next/link";
 import {
   Inbox,
   Building2,
-  Calculator,
-  PlusCircle,
-  FileText,
+  Layers,
+  Palette,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { MetricCard } from "@/components/admin/MetricCard";
-import { RecentInquiriesSection } from "@/components/admin/RecentInquiriesSection";
+import { DivisionPieChart, PipelineBarChart } from "@/components/admin/OverviewCharts";
 import { inquiryRepository } from "@/lib/dal/inquiry-repository";
 import { useProjects } from "@/lib/cms/projects-store";
-import { useAdminAuth } from "@/components/admin/AdminAuthGuard";
-import type { InquiryItem, InquiryStatus } from "@/lib/dal/types";
+import type { InquiryItem } from "@/lib/dal/types";
 import styles from "./admin.module.css";
 
 export default function AdminOverviewPage() {
   const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
   const { projects } = useProjects();
-  const { user } = useAdminAuth();
 
   useEffect(() => {
     let isMounted = true;
@@ -34,38 +32,13 @@ export default function AdminOverviewPage() {
     };
   }, []);
 
-  const handleStatusChange = async (id: string, status: InquiryStatus) => {
-    const actor = {
-      name: user?.name || "Solidwin Admin",
-      email: user?.email || "admin@solidwin.ae",
-      role: "admin" as const,
-    };
-    await inquiryRepository.updateStatus(id, status, actor);
-    setInquiries((prev) =>
-      prev.map((inq) => (inq.id === id ? { ...inq, status } : inq))
-    );
-  };
-
-  const handleAddNote = async (id: string, note: string) => {
-    const actor = {
-      name: user?.name || "Solidwin Admin",
-      email: user?.email || "admin@solidwin.ae",
-      role: "admin" as const,
-    };
-    await inquiryRepository.addStaffNote(id, note, actor);
-    setInquiries((prev) =>
-      prev.map((inq) =>
-        inq.id === id
-          ? { ...inq, staffNotes: [...(inq.staffNotes ?? []), note] }
-          : inq
-      )
-    );
-  };
-
   const totalInquiries = inquiries.length;
-  const activeQuotes = inquiries.filter(
-    (i) => i.status === "in_review" || i.status === "quoted"
-  ).length;
+  const newCount = inquiries.filter((i) => i.status === "new").length;
+  const inReviewCount = inquiries.filter((i) => i.status === "in_review").length;
+  const quotedCount = inquiries.filter((i) => i.status === "quoted").length;
+  const wonCount = inquiries.filter((i) => i.status === "won").length;
+  const closedCount = inquiries.filter((i) => i.status === "closed").length;
+  const activeQuotes = inReviewCount + quotedCount;
 
   const constructionCount = inquiries.filter(
     (i) => i.division?.toLowerCase().includes("construction") || i.source === "construction_rfq"
@@ -79,173 +52,138 @@ export default function AdminOverviewPage() {
   const aiCount = inquiries.filter((i) => i.source === "ai_assistant").length;
 
   const totalDiv = Math.max(totalInquiries, 1);
-  const constructionPct = Math.round((constructionCount / totalDiv) * 100);
-  const readyMixPct = Math.round((readyMixCount / totalDiv) * 100);
-  const hardwarePct = Math.round((hardwareCount / totalDiv) * 100);
-  const aiPct = Math.round((aiCount / totalDiv) * 100);
+  const divisionSlices = [
+    { name: "Construction", count: constructionCount, pct: Math.round((constructionCount / totalDiv) * 100), color: "#310e54" },
+    { name: "Ready-Mix Concrete", count: readyMixCount, pct: Math.round((readyMixCount / totalDiv) * 100), color: "#f59e0b" },
+    { name: "Hardware & Precast", count: hardwareCount, pct: Math.round((hardwareCount / totalDiv) * 100), color: "#0284c7" },
+    { name: "AI Assistant", count: aiCount, pct: Math.round((aiCount / totalDiv) * 100), color: "#10b981" },
+  ];
+
+  const pipelineStages = [
+    { label: "New / Inbox", count: newCount, color: "#0284c7" },
+    { label: "In Review", count: inReviewCount, color: "#f59e0b" },
+    { label: "Quoted", count: quotedCount, color: "#7c3aed" },
+    { label: "Won", count: wonCount, color: "#10b981" },
+    { label: "Closed", count: closedCount, color: "#94a3b8" },
+  ];
+
+  const quickLinks = [
+    { href: "/admin/inquiries", label: "Inquiry Board", sub: `${totalInquiries} leads`, icon: Inbox, color: "#310e54" },
+    { href: "/admin/content/catalogue", label: "Catalogue CMS", sub: "Hardware & Precast", icon: Layers, color: "#0284c7" },
+    { href: "/admin/content/projects", label: "Projects CMS", sub: `${projects.length} builds`, icon: Building2, color: "#7c3aed" },
+    { href: "/admin/settings", label: "Theme & Settings", sub: "Colours & Carousel", icon: Palette, color: "#059669" },
+  ];
 
   return (
     <>
       <AdminHeader
-        title="Dashboard Overview"
-        description="Real-time multi-division performance for Construction, Ready-Mix, and Hardware."
+        title="Overview"
+        description="Leads distribution, pipeline progress, and quick workspace actions."
       />
 
       <div className={styles.pageContainer}>
-        {/* Metric Cards Row with Live Real Data */}
+        {/* 4 Clean KPI Cards */}
         <div className={styles.metricsGrid}>
           <MetricCard
-            title="Total Inquiries & RFQs"
+            title="Total Inquiries"
             value={String(totalInquiries)}
-            trend={{ value: `${activeQuotes} active in inquiry board`, positive: true }}
+            trend={{ value: `${newCount} awaiting review`, positive: true }}
             icon={<Inbox size={20} />}
           />
           <MetricCard
-            title="Active Pipeline RFQs"
+            title="Open RFQs"
             value={String(activeQuotes)}
-            trend={{ value: "In review & quoted stages", neutral: true }}
+            trend={{ value: "In review & quoted", neutral: true }}
             icon={<Building2 size={20} />}
           />
           <MetricCard
-            title="Portfolio Case Studies"
+            title="Portfolio Projects"
             value={String(projects.length)}
-            trend={{ value: "Published across 4 sectors", positive: true }}
-            icon={<Building2 size={20} />}
+            trend={{ value: "Published case studies", positive: true }}
+            icon={<Layers size={20} />}
           />
           <MetricCard
-            title="Operational Readiness"
-            value="100%"
-            trend={{ value: "3 Divisions Active & Monitored", positive: true }}
+            title="Business Divisions"
+            value="4"
+            trend={{ value: "Hardware, Construction, Ready-Mix, Precast", positive: true }}
             icon={<CheckCircle2 size={20} />}
           />
         </div>
 
-        {/* 2-Column Dashboard Layout */}
-        <div className={styles.twoColGrid}>
-          {/* Left Column: Reengineered Recent Inquiries & RFQs */}
-          <RecentInquiriesSection
-            inquiries={inquiries}
-            onStatusChange={handleStatusChange}
-            onAddNote={handleAddNote}
-          />
-
-          {/* Right Column: Division Breakdown & Quick Actions */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            {/* Division Breakdown */}
-            <div className={styles.card}>
-              <div className={styles.cardHeader}>
-                <div>
-                  <h3 className={styles.cardTitle}>Division Lead Volume</h3>
-                  <p className={styles.cardSubtitle}>Breakdown by operational unit</p>
-                </div>
-              </div>
-              <div className={styles.cardBody}>
-                <div className={styles.breakdownList}>
-                  <div className={styles.breakdownItem}>
-                    <div className={styles.breakdownHeader}>
-                      <span className={styles.breakdownName}>Construction Services</span>
-                      <span className={styles.breakdownValue}>{constructionPct}% ({constructionCount})</span>
-                    </div>
-                    <div className={styles.progressBar}>
-                      <div
-                        className={styles.progressFill}
-                        style={{ width: `${constructionPct}%`, background: "#310e54" }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className={styles.breakdownItem}>
-                    <div className={styles.breakdownHeader}>
-                      <span className={styles.breakdownName}>Ready-Mix Concrete</span>
-                      <span className={styles.breakdownValue}>{readyMixPct}% ({readyMixCount})</span>
-                    </div>
-                    <div className={styles.progressBar}>
-                      <div
-                        className={styles.progressFill}
-                        style={{ width: `${readyMixPct}%`, background: "#f59e0b" }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className={styles.breakdownItem}>
-                    <div className={styles.breakdownHeader}>
-                      <span className={styles.breakdownName}>Hardware &amp; Equipment</span>
-                      <span className={styles.breakdownValue}>{hardwarePct}% ({hardwareCount})</span>
-                    </div>
-                    <div className={styles.progressBar}>
-                      <div
-                        className={styles.progressFill}
-                        style={{ width: `${hardwarePct}%`, background: "#0284c7" }}
-                      />
-                    </div>
-                  </div>
-
-                  <div className={styles.breakdownItem}>
-                    <div className={styles.breakdownHeader}>
-                      <span className={styles.breakdownName}>AI Guidance Leads</span>
-                      <span className={styles.breakdownValue}>{aiPct}% ({aiCount})</span>
-                    </div>
-                    <div className={styles.progressBar}>
-                      <div
-                        className={styles.progressFill}
-                        style={{ width: `${aiPct}%`, background: "#10b981" }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quick Actions */}
-                <div className={styles.quickActionsGrid}>
-                  <Link href="/admin/inquiries" className={styles.quickActionBtn}>
-                    <PlusCircle size={18} color="#310e54" />
-                    <span>Inquiry Board</span>
-                    <span className={styles.quickActionSub}>{totalInquiries} total leads</span>
-                  </Link>
-
-                  <Link href="/admin/content/projects" className={styles.quickActionBtn}>
-                    <Building2 size={18} color="#0284c7" />
-                    <span>Projects CMS</span>
-                    <span className={styles.quickActionSub}>{projects.length} builds</span>
-                  </Link>
-
-                  <Link href="/admin/content/calculators" className={styles.quickActionBtn}>
-                    <Calculator size={18} color="#7c3aed" />
-                    <span>Calculators CMS</span>
-                    <span className={styles.quickActionSub}>Parameters &amp; margins</span>
-                  </Link>
-
-                  <Link href="/admin/content/documents" className={styles.quickActionBtn}>
-                    <FileText size={18} color="#059669" />
-                    <span>HSEQ &amp; Profile</span>
-                    <span className={styles.quickActionSub}>Official documents</span>
-                  </Link>
-                </div>
+        {/* Charts Row */}
+        <div
+          style={{
+            display: "grid",
+            gap: 20,
+            gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+          }}
+        >
+          {/* Pie Chart: Leads by Division */}
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <div>
+                <h2 className={styles.cardTitle}>Leads by Division</h2>
+                <p className={styles.cardSubtitle}>Share of inquiries across business units</p>
               </div>
             </div>
-
-            {/* Portal Tenant Security Note */}
-            <div
-              style={{
-                background: "#f1f5f9",
-                border: "1px solid #e2e8f0",
-                borderRadius: 12,
-                padding: "16px 20px",
-                display: "flex",
-                flexDirection: "column",
-                gap: 8,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span style={{ fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
-                  EXE Multi-Tenant Isolation Active
-                </span>
-              </div>
-              <p style={{ fontSize: 12, color: "#64748b", margin: 0, lineHeight: 1.5 }}>
-                All database records and lead forwarding enforce workspace ID{" "}
-                <code>tenant_solidwin_prod</code>. Cross-tenant access is strictly blocked at the API layer.
-              </p>
+            <div className={styles.cardBody}>
+              <DivisionPieChart slices={divisionSlices} total={totalInquiries} />
             </div>
+          </div>
+
+          {/* Bar Chart: Pipeline Stages */}
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <div>
+                <h2 className={styles.cardTitle}>Pipeline by Stage</h2>
+                <p className={styles.cardSubtitle}>Current inquiry workflow breakdown</p>
+              </div>
+              <Link href="/admin/inquiries" className={styles.actionButton}>
+                Open Board
+              </Link>
+            </div>
+            <div className={styles.cardBody}>
+              <PipelineBarChart stages={pipelineStages} />
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Actions Row */}
+        <div className={styles.card}>
+          <div className={styles.cardHeader}>
+            <div>
+              <h2 className={styles.cardTitle}>Quick Actions</h2>
+              <p className={styles.cardSubtitle}>Jump directly to content and inquiry management</p>
+            </div>
+          </div>
+          <div
+            className={styles.cardBody}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+              gap: 12,
+            }}
+          >
+            {quickLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={styles.quickActionBtn}
+                  style={{ justifyContent: "space-between" }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <Icon size={16} color={item.color} />
+                    <span style={{ fontWeight: 600, fontSize: 13.5 }}>{item.label}</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
+                    <span className={styles.quickActionSub}>{item.sub}</span>
+                    <ArrowRight size={13} color="#94a3b8" />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

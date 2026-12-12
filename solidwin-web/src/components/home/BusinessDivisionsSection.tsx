@@ -17,7 +17,7 @@ export function BusinessDivisionsSection() {
       <p style={{ color: "var(--color-text-muted)", marginBottom: "var(--space-6)", maxWidth: 620 }}>
         Integrated solutions across construction and building materials.
       </p>
-      <CardGrid>
+      <CardGrid columns={4}>
         {content.divisionCards.map((div) => (
           <Card
             key={div.id}

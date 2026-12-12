@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
+import { toast } from "sonner";
 import { useConcreteGrades } from "@/lib/cms/concrete-store";
 import { useQuoteBasket } from "@/lib/cms/basket-store";
 
 export function ConcreteGradesTable() {
   const { grades } = useConcreteGrades();
-  const { addItem } = useQuoteBasket();
-  const [addedGrade, setAddedGrade] = useState<string | null>(null);
+  const { items, addItem } = useQuoteBasket();
+  const [justAdded, setJustAdded] = useState<string | null>(null);
 
   const handleAdd = (grade: (typeof grades)[number]) => {
     addItem({
@@ -23,8 +24,9 @@ export function ConcreteGradesTable() {
         alt: `Solidwin Ready-Mix Concrete ${grade.grade}`,
       },
     });
-    setAddedGrade(grade.grade);
-    setTimeout(() => setAddedGrade(null), 1800);
+    setJustAdded(grade.grade);
+    toast.success(`Ready-Mix ${grade.grade} added to quotation basket`);
+    setTimeout(() => setJustAdded(null), 1200);
   };
 
   return (
@@ -59,7 +61,10 @@ export function ConcreteGradesTable() {
         </thead>
         <tbody>
           {grades.map((g, idx) => {
-            const isAdded = addedGrade === g.grade;
+            const itemId = `rmx-${g.grade.toLowerCase()}`;
+            const inBasket = items.find((i) => i.id === itemId);
+            const isFlashing = justAdded === g.grade;
+
             return (
               <tr
                 key={g.grade}
@@ -80,29 +85,53 @@ export function ConcreteGradesTable() {
                   {g.applications}
                 </td>
                 <td style={{ padding: "18px 20px", textAlign: "right" }}>
-                  <button
-                    type="button"
-                    onClick={() => handleAdd(g)}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 6,
-                      minWidth: 94,
-                      padding: "8px 16px",
-                      borderRadius: "var(--radius-pill)",
-                      border: isAdded ? "1.5px solid var(--color-success)" : "1.5px solid var(--color-primary-800)",
-                      background: isAdded ? "#ecfdf5" : "#ffffff",
-                      color: isAdded ? "var(--color-success)" : "var(--color-primary-800)",
-                      fontSize: 13.5,
-                      fontWeight: 700,
-                      cursor: "pointer",
-                      transition: "all 0.15s ease",
-                    }}
-                  >
-                    {isAdded ? <Check size={14} /> : <Plus size={14} />}
-                    <span>{isAdded ? "Added" : "Add"}</span>
-                  </button>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 8, justifyContent: "flex-end" }}>
+                    {inBasket && (
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: "var(--color-success)",
+                          background: "#ecfdf5",
+                          border: "1px solid #a7f3d0",
+                          padding: "4px 10px",
+                          borderRadius: "var(--radius-pill)",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        <Check size={12} />
+                        <span>{inBasket.quantity} {inBasket.unit} in basket</span>
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleAdd(g)}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 6,
+                        minWidth: 94,
+                        padding: "8px 16px",
+                        borderRadius: "var(--radius-pill)",
+                        border: isFlashing
+                          ? "1.5px solid var(--color-success)"
+                          : "1.5px solid var(--color-primary-800)",
+                        background: isFlashing ? "#ecfdf5" : "#ffffff",
+                        color: isFlashing ? "var(--color-success)" : "var(--color-primary-800)",
+                        fontSize: 13.5,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                        transition: "all 0.15s ease",
+                      }}
+                    >
+                      <Plus size={14} />
+                      <span>{inBasket ? "Add +10" : "Add"}</span>
+                    </button>
+                  </div>
                 </td>
               </tr>
             );

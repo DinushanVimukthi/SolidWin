@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import {
   Building2,
   Bell,
@@ -148,8 +149,7 @@ export default function GenericSettingsPage() {
   const [inviteRole, setInviteRole] = useState<TeamMember["role"]>("Solidwin Content Editor");
 
   const showNotify = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
+    toast.success(msg);
   };
 
   const handleSaveConfig = (e: React.FormEvent) => {
@@ -165,7 +165,7 @@ export default function GenericSettingsPage() {
   const handleInviteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!inviteName.trim() || !inviteEmail.trim()) {
-      alert("Please provide member name and email");
+      toast.error("Please provide member name and email");
       return;
     }
 

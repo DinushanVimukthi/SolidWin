@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 import {
   Search,
   X,
@@ -47,8 +48,7 @@ export default function AdminInquiriesJiraPage() {
   }, []);
 
   const showNotify = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
+    toast.success(msg);
   };
 
   const handleStatusChange = async (id: string, newStatus: InquiryStatus) => {

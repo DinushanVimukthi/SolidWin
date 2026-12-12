@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Check, Plus } from "lucide-react";
+import { toast } from "sonner";
 import { useQuoteBasket, type QuoteBasketItem } from "@/lib/cms/basket-store";
+import { useCatalogueStore } from "@/lib/cms/catalogue-store";
 
 export interface CatalogCardItem {
   id: string;
@@ -19,13 +21,23 @@ export interface CatalogCardItem {
   };
 }
 
+type CatalogueGroupKey =
+  | "hardwareCategories"
+  | "precastCementBlocks"
+  | "precastPavingBlocks"
+  | "precastWellRingsPosts";
+
 interface ProductQuoteGridProps {
-  items: readonly CatalogCardItem[];
+  items?: readonly CatalogCardItem[];
+  catalogueKey?: CatalogueGroupKey;
 }
 
-export function ProductQuoteGrid({ items }: ProductQuoteGridProps) {
-  const { addItem } = useQuoteBasket();
-  const [addedId, setAddedId] = useState<string | null>(null);
+export function ProductQuoteGrid({ items, catalogueKey }: ProductQuoteGridProps) {
+  const { items: basketItems, addItem } = useQuoteBasket();
+  const { data: catalogueData } = useCatalogueStore();
+  const [justAddedId, setJustAddedId] = useState<string | null>(null);
+
+  const resolvedItems = catalogueKey ? catalogueData[catalogueKey] : (items ?? []);
 
   const handleAdd = (item: CatalogCardItem) => {
     addItem({
@@ -37,8 +49,9 @@ export function ProductQuoteGrid({ items }: ProductQuoteGridProps) {
       specs: item.specs ?? item.description,
       image: item.image,
     });
-    setAddedId(item.id);
-    setTimeout(() => setAddedId(null), 1800);
+    setJustAddedId(item.id);
+    toast.success(`${item.name} added to quotation basket`);
+    setTimeout(() => setJustAddedId(null), 1200);
   };
 
   return (
@@ -49,8 +62,10 @@ export function ProductQuoteGrid({ items }: ProductQuoteGridProps) {
         gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
       }}
     >
-      {items.map((item) => {
-        const isAdded = addedId === item.id;
+      {resolvedItems.map((item) => {
+        const inBasket = basketItems.find((b) => b.id === item.id);
+        const isFlashing = justAddedId === item.id;
+
         return (
           <article
             key={item.id}
@@ -92,7 +107,16 @@ export function ProductQuoteGrid({ items }: ProductQuoteGridProps) {
                 {item.description}
               </p>
 
-              <div style={{ paddingTop: "var(--space-3)" }}>
+              <div
+                style={{
+                  paddingTop: "var(--space-3)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 8,
+                  flexWrap: "wrap",
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => handleAdd(item)}
@@ -103,20 +127,40 @@ export function ProductQuoteGrid({ items }: ProductQuoteGridProps) {
                     gap: 6,
                     padding: "9px 18px",
                     borderRadius: "var(--radius-pill)",
-                    border: isAdded
+                    border: isFlashing
                       ? "1.5px solid var(--color-success)"
                       : "1.5px solid var(--color-primary-800)",
-                    background: isAdded ? "#ecfdf5" : "#ffffff",
-                    color: isAdded ? "var(--color-success)" : "var(--color-primary-800)",
+                    background: isFlashing ? "#ecfdf5" : "#ffffff",
+                    color: isFlashing ? "var(--color-success)" : "var(--color-primary-800)",
                     fontSize: 13.5,
                     fontWeight: 700,
                     cursor: "pointer",
                     transition: "all 0.15s ease",
                   }}
                 >
-                  {isAdded ? <Check size={14} /> : <Plus size={14} />}
-                  <span>{isAdded ? "Added to quote" : "Add to quote"}</span>
+                  <Plus size={14} />
+                  <span>{inBasket ? "Add more" : "Add to quote"}</span>
                 </button>
+
+                {inBasket && (
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                      fontSize: 12,
+                      fontWeight: 600,
+                      color: "var(--color-success)",
+                      background: "#ecfdf5",
+                      border: "1px solid #a7f3d0",
+                      padding: "4px 10px",
+                      borderRadius: "var(--radius-pill)",
+                    }}
+                  >
+                    <Check size={12} />
+                    <span>{inBasket.quantity} {inBasket.unit} in basket</span>
+                  </span>
+                )}
               </div>
             </div>
           </article>

@@ -4,9 +4,11 @@ import { useState, useRef, type FormEvent, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { TextField, SelectField, TextareaField } from "@/components/ui/Field";
 import { FileUpload } from "@/components/ui/FileUpload";
+import { inquiryRepository } from "@/lib/dal/inquiry-repository";
 import { rfqSchema, type RfqInput } from "./schema";
 import styles from "./RfqForm.module.css";
 
@@ -59,19 +61,59 @@ function RfqFormInternal({ defaultDivision }: RfqFormProps) {
     setStatus("submitting");
     requestId.current ??= crypto.randomUUID();
 
-    try {
-      // Simulate submission of payload + attachment to backend API
-      void [data, attachedFile];
-      await new Promise((resolve) => setTimeout(resolve, 800));
+    const divisionLabel =
+      data.serviceDivision === "ready-mix"
+        ? "Ready-Mix Concrete"
+        : data.serviceDivision === "hardware"
+        ? "Hardware & Blocks"
+        : "Construction Services";
 
-      const generatedLeadRef = `SW-${Math.floor(100000 + Math.random() * 900000)}`;
-      setSubmittedRef(generatedLeadRef);
+    const sourceType =
+      data.serviceDivision === "ready-mix"
+        ? "ready_mix"
+        : data.serviceDivision === "hardware"
+        ? "hardware_boq"
+        : "construction_rfq";
+
+    const detailLines = [
+      data.companyName ? `Company: ${data.companyName}` : null,
+      data.projectLocation ? `Site Location: ${data.projectLocation}` : null,
+      data.serviceDivision === "ready-mix" && data.concreteGrade
+        ? `Concrete Grade: ${data.concreteGrade}${data.concreteVolumeM3 ? ` (${data.concreteVolumeM3} m³)` : ""}`
+        : null,
+      data.serviceDivision === "hardware" && data.hardwareItemsList
+        ? `Items List: ${data.hardwareItemsList}`
+        : null,
+      attachedFile ? `Attachment: ${attachedFile.name}` : null,
+      data.projectDescription,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      const created = await inquiryRepository.create({
+        requestId: requestId.current,
+        name: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        division: divisionLabel,
+        message: detailLines,
+        consent: true,
+        status: "new",
+        source: sourceType,
+        priority: "high",
+        staffNotes: [],
+      });
+
+      setSubmittedRef(created.requestId || `SW-${Math.floor(100000 + Math.random() * 900000)}`);
       setStatus("success");
+      toast.success("Request for Quote received!");
       reset();
       setAttachedFile(null);
       requestId.current = null;
     } catch {
       setStatus("error");
+      toast.error("Failed to submit Request for Quote. Please try again.");
     }
   };
 

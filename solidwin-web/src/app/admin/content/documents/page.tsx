@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import Link from "next/link";
 import {
   FileText,
@@ -47,8 +48,7 @@ export default function AdminDocumentsPage() {
   const [notification, setNotification] = useState<string | null>(null);
 
   const showNotify = (msg: string) => {
-    setNotification(msg);
-    setTimeout(() => setNotification(null), 3500);
+    toast.success(msg);
   };
 
   const filteredDocs = documents.filter((d) =>
@@ -102,7 +102,7 @@ export default function AdminDocumentsPage() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.title.trim()) {
-      alert("Please provide a document title");
+      toast.error("Please provide a document title");
       return;
     }
 

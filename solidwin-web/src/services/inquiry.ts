@@ -1,3 +1,5 @@
+import { inquiryRepository } from "@/lib/dal/inquiry-repository";
+
 /**
  * Inquiry submission boundary. The UI depends on this interface only, so the mock
  * can be replaced by the real EXE portal API without touching components.
@@ -109,26 +111,33 @@ const initialInquiries: StoredInquiry[] = [
 
 let inMemoryInquiries: StoredInquiry[] = [...initialInquiries];
 
-/** Development stand-in with localStorage persistence when running in browser. */
+/** Persists contact submissions to the unified DAL inquiryRepository (Firestore + localStorage). */
 export const mockInquiryService: InquiryService = {
   async submitContact(input) {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    const newInquiry: StoredInquiry = {
-      ...input,
-      id: `inq-${Date.now()}`,
-      createdAt: new Date().toISOString(),
+    const created = await inquiryRepository.create({
+      requestId: input.requestId,
+      name: input.name,
+      email: input.email,
+      phone: input.phone,
+      division: input.division || "General Enquiry",
+      message: input.message,
+      consent: input.consent ?? true,
       status: "new",
       source: "contact_form",
+      priority: "medium",
       staffNotes: [],
-    };
-    inMemoryInquiries = [newInquiry, ...inMemoryInquiries];
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("solidwin_inquiries", JSON.stringify(inMemoryInquiries));
-      } catch {
-        // ignore storage quota errors
-      }
-    }
+    });
+    inMemoryInquiries = [
+      {
+        ...input,
+        id: created.id,
+        createdAt: created.createdAt,
+        status: "new",
+        source: "contact_form",
+        staffNotes: [],
+      },
+      ...inMemoryInquiries,
+    ];
     return { ok: true, requestId: input.requestId };
   },
 
