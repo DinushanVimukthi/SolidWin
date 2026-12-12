@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { quoteHref, siteConfig } from "@/lib/site-config";
+import { APP_VERSION } from "@/lib/version";
 import { Container } from "./Container";
 import { CurrentYear } from "./CurrentYear";
 import styles from "./Footer.module.css";
@@ -104,7 +105,17 @@ export function Footer() {
             <span aria-hidden="true">•</span>
             <span className={styles.exeAttribution}>Website by EXE</span>
             <span aria-hidden="true">•</span>
-            <span style={{ fontWeight: 600, color: "#94a3b8" }}>v0.1.0</span>
+            <span
+              style={{
+                fontSize: "0.7rem",
+                fontWeight: 600,
+                color: "rgb(255 255 255 / 55%)",
+                fontVariantNumeric: "tabular-nums",
+                letterSpacing: "0.02em",
+              }}
+            >
+              v{APP_VERSION}
+            </span>
           </div>
         </div>
       </Container>
