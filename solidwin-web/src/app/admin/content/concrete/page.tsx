@@ -65,15 +65,7 @@ export default function AdminConcretePage() {
             <button
               type="button"
               onClick={() => setShowAdd((v) => !v)}
-              className={styles.actionButton}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                background: "#310e54",
-                color: "#ffffff",
-                borderColor: "#310e54",
-              }}
+              className={styles.primaryActionButton}
             >
               <Plus size={16} />
               <span>Add Custom Mix Grade</span>
@@ -131,8 +123,7 @@ export default function AdminConcretePage() {
             </div>
             <button
               type="submit"
-              className={styles.actionButton}
-              style={{ background: "#310e54", color: "#ffffff", borderColor: "#310e54", padding: "9px 14px" }}
+              className={styles.primaryActionButton}
             >
               Save Grade
             </button>

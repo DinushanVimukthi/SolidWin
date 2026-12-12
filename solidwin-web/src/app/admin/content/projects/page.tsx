@@ -414,16 +414,7 @@ export default function AdminProjectsPage() {
               <button
                 type="button"
                 onClick={handleOpenAdd}
-                className={styles.actionButton}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  background: "#310e54",
-                  color: "#ffffff",
-                  borderColor: "#310e54",
-                  padding: "8px 16px",
-                }}
+                className={styles.primaryActionButton}
               >
                 <Plus size={16} />
                 <span>Add New Project</span>
@@ -1015,30 +1006,13 @@ export default function AdminProjectsPage() {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    style={{
-                      padding: "8px 16px",
-                      borderRadius: 6,
-                      border: "1px solid #cbd5e1",
-                      background: "#ffffff",
-                      fontSize: 13,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
+                    className={styles.actionButton}
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    style={{
-                      padding: "8px 20px",
-                      borderRadius: 6,
-                      border: "1px solid #310e54",
-                      background: "#310e54",
-                      color: "#ffffff",
-                      fontSize: 13,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
+                    className={styles.primaryActionButton}
                   >
                     {editingSlug ? "Save Project Changes" : "Publish to Portfolio"}
                   </button>

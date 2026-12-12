@@ -86,8 +86,7 @@ export function HomeContentEditorPanel({ onNotify }: HomeContentEditorPanelProps
           <button
             type="button"
             onClick={handleSave}
-            className={styles.actionButton}
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#310e54", color: "#ffffff", borderColor: "#310e54" }}
+            className={styles.primaryActionButton}
           >
             <Save size={14} />
             <span>Save Slides</span>

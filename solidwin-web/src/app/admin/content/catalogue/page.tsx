@@ -160,15 +160,7 @@ export default function AdminCataloguePage() {
               <button
                 type="button"
                 onClick={() => setShowAdd((v) => !v)}
-                className={styles.actionButton}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  background: "#310e54",
-                  color: "#ffffff",
-                  borderColor: "#310e54",
-                }}
+                className={styles.primaryActionButton}
               >
                 <Plus size={15} />
                 <span>Add Item</span>
@@ -240,8 +232,7 @@ export default function AdminCataloguePage() {
             </div>
             <button
               type="submit"
-              className={styles.actionButton}
-              style={{ background: "#310e54", color: "#ffffff", borderColor: "#310e54", padding: "9px 16px" }}
+              className={styles.primaryActionButton}
             >
               Save Item
             </button>

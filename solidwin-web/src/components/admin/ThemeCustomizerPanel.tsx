@@ -292,16 +292,7 @@ export function ThemeCustomizerPanel({ onNotify }: ThemeCustomizerPanelProps) {
               type="button"
               onClick={handleSaveTheme}
               disabled={saving}
-              className={styles.actionButton}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                background: "#310e54",
-                color: "#ffffff",
-                borderColor: "#310e54",
-                padding: "8px 18px",
-              }}
+              className={styles.primaryActionButton}
             >
               <Save size={14} />
               <span>{saving ? "Saving..." : "Apply & Save Theme"}</span>
