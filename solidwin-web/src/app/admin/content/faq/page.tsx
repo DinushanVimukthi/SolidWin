@@ -111,44 +111,43 @@ export default function AdminFaqPage() {
     <>
       <AdminHeader title="Knowledge Base & FAQs" />
 
-      <div className={styles.pageContent}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "1rem",
-            marginBottom: "1.5rem",
-            flexWrap: "wrap",
-          }}
-        >
-          <span style={{ fontSize: "0.85rem", color: "#64748b" }}>
-            {loaded ? `${faqs.length} knowledge ${faqs.length === 1 ? "item" : "items"}` : "Loading..."}
-          </span>
+      <div className={styles.pageContainer}>
+        <div className={styles.card}>
+          <div
+            className={styles.cardHeader}
+            style={{ flexWrap: "wrap", gap: "1rem" }}
+          >
+            <div>
+              <h2 className={styles.cardTitle}>Knowledge Base Articles</h2>
+              <p className={styles.cardSubtitle}>
+                {loaded
+                  ? `${faqs.length} knowledge ${faqs.length === 1 ? "item" : "items"} published`
+                  : "Loading knowledge items..."}
+              </p>
+            </div>
 
-          <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-            <button
-              type="button"
-              className={styles.actionButton}
-              onClick={handleReset}
-              title="Reset to default FAQ items"
-            >
-              <RotateCcw size={15} />
-              <span>Reset Defaults</span>
-            </button>
+            <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className={styles.actionButton}
+                onClick={handleReset}
+                title="Reset to default FAQ items"
+              >
+                <RotateCcw size={15} />
+                <span>Reset Defaults</span>
+              </button>
 
-            <button
-              type="button"
-              className={styles.primaryActionButton}
-              onClick={openAddModal}
-            >
-              <Plus size={16} />
-              <span>Add Knowledge Item</span>
-            </button>
+              <button
+                type="button"
+                className={styles.primaryActionButton}
+                onClick={openAddModal}
+              >
+                <Plus size={16} />
+                <span>Add Knowledge Item</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div className={styles.tableCard}>
           <div className={styles.tableWrapper}>
             <table className={styles.table}>
               <thead>
