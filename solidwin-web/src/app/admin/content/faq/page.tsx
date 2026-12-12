@@ -155,7 +155,7 @@ export default function AdminFaqPage() {
                   <th>Topic</th>
                   <th>Public Question</th>
                   <th>Technical Answer</th>
-                  <th style={{ width: 110, textAlign: "right" }}>Actions</th>
+                  <th style={{ width: 190, textAlign: "right" }}>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -201,8 +201,10 @@ export default function AdminFaqPage() {
                             onClick={() => openEditModal(f)}
                             aria-label={`Edit ${f.topic}`}
                             title="Edit"
+                            style={{ minHeight: 36, padding: "8px 14px" }}
                           >
-                            <Edit3 size={14} />
+                            <Edit3 size={15} />
+                            <span>Edit</span>
                           </button>
                           <button
                             type="button"
@@ -210,9 +212,16 @@ export default function AdminFaqPage() {
                             onClick={() => handleDelete(f)}
                             aria-label={`Delete ${f.topic}`}
                             title="Delete"
-                            style={{ color: "#dc2626" }}
+                            style={{
+                              minHeight: 36,
+                              padding: "8px 14px",
+                              color: "#dc2626",
+                              borderColor: "#fecaca",
+                              background: "#fef2f2",
+                            }}
                           >
-                            <Trash2 size={14} />
+                            <Trash2 size={15} />
+                            <span>Delete</span>
                           </button>
                         </div>
                       </td>
