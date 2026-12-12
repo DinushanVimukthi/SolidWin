@@ -139,14 +139,8 @@ export default function AdminFaqPage() {
 
             <button
               type="button"
-              className={styles.actionButton}
+              className={styles.primaryActionButton}
               onClick={openAddModal}
-              style={{
-                background: "var(--admin-primary)",
-                color: "var(--admin-text-on-primary)",
-                borderColor: "var(--admin-primary)",
-                fontWeight: 600,
-              }}
             >
               <Plus size={16} />
               <span>Add Knowledge Item</span>
@@ -362,14 +356,8 @@ export default function AdminFaqPage() {
                 </button>
                 <button
                   type="submit"
-                  className={styles.actionButton}
+                  className={styles.primaryActionButton}
                   disabled={saving}
-                  style={{
-                    background: "var(--admin-primary)",
-                    color: "var(--admin-text-on-primary)",
-                    borderColor: "var(--admin-primary)",
-                    fontWeight: 600,
-                  }}
                 >
                   <Save size={15} />
                   <span>{saving ? "Saving..." : editingId ? "Save Changes" : "Add Item"}</span>
