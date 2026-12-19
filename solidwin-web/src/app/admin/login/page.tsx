@@ -43,7 +43,7 @@ function AdminLoginInner() {
   const redirectUri = `${currentOrigin}/admin/sso/callback?redirect=${encodeURIComponent(
     redirectTarget
   )}`;
-  const ssoSignInUrl = `${portalBaseUrl}/admin/sign-in?sso_target=solidwin&redirect_uri=${encodeURIComponent(
+  const ssoSignInUrl = `${portalBaseUrl}/client/sign-in?sso_target=solidwin&redirect_uri=${encodeURIComponent(
     redirectUri
   )}`;
 
