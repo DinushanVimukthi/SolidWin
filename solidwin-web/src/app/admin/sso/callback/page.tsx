@@ -171,7 +171,7 @@ function SsoCallbackInner() {
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <a
-                href={`${exePortalUrl}/admin/sign-in?sso_target=solidwin`}
+                href={`${exePortalUrl}/client/sign-in?sso_target=solidwin`}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
