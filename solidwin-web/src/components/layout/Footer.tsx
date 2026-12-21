@@ -23,10 +23,11 @@ export function Footer() {
           <div className={styles.brandCol}>
             <Link href="/" className={styles.brandLink} aria-label={`${siteConfig.name} home`}>
               <Image
-                src="/logo-on-light.png"
+                src="/logo.png"
                 alt={siteConfig.name}
-                width={170}
-                height={42}
+                width={200}
+                height={54}
+                unoptimized
                 className={styles.logo}
               />
             </Link>

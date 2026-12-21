@@ -74,9 +74,10 @@ export function Header() {
               <Image
                 src="/logo-on-light.png"
                 alt={siteConfig.name}
-                width={170}
-                height={40}
+                width={200}
+                height={48}
                 priority
+                unoptimized
                 className={styles.logo}
               />
             </Link>
