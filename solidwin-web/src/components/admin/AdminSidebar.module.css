@@ -219,49 +219,49 @@
 
 /* Dark Mode */
 :global([data-admin-theme="dark"]) .sidebar {
-  background: #0f172a;
-  border-right-color: #1e293b;
+  background: #0d0d10;
+  border-right-color: #1f1f23;
 }
 
 :global([data-admin-theme="dark"]) .brandContainer {
-  background: #0f172a;
-  border-bottom-color: #1e293b;
+  background: #0d0d10;
+  border-bottom-color: #1f1f23;
 }
 
 :global([data-admin-theme="dark"]) .searchBox {
-  background: #1e293b;
-  border-color: #334155;
+  background: #16161a;
+  border-color: #27272a;
 }
 
 :global([data-admin-theme="dark"]) .searchInput {
-  color: #e2e8f0;
+  color: #e4e4e7;
 }
 
 :global([data-admin-theme="dark"]) .kbd {
-  background: #0f172a;
-  border-color: #334155;
-  color: #94a3b8;
+  background: #0d0d10;
+  border-color: #27272a;
+  color: #71717a;
 }
 
 :global([data-admin-theme="dark"]) .groupTitle {
-  color: #64748b;
+  color: #71717a;
 }
 
 :global([data-admin-theme="dark"]) .navLink,
 :global([data-admin-theme="dark"]) .subNavLink {
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 
 :global([data-admin-theme="dark"]) .navLink:hover,
 :global([data-admin-theme="dark"]) .subNavLink:hover {
-  background: #1e293b;
-  color: #f8fafc;
+  background: #18181c;
+  color: #f4f4f5;
 }
 
 :global([data-admin-theme="dark"]) .navLinkActive,
 :global([data-admin-theme="dark"]) .subNavLinkActive {
-  background: #1e293b;
-  color: #f8fafc;
+  background: #18181c;
+  color: #f4f4f5;
 }
 
 :global([data-admin-theme="dark"]) .navLinkActive .itemIcon,
@@ -270,23 +270,23 @@
 }
 
 :global([data-admin-theme="dark"]) .subItemList {
-  border-left-color: #334155;
+  border-left-color: #27272a;
 }
 
 :global([data-admin-theme="dark"]) .footer {
-  background: #0f172a;
-  border-top-color: #1e293b;
+  background: #0d0d10;
+  border-top-color: #1f1f23;
 }
 
 :global([data-admin-theme="dark"]) .userName {
-  color: #f8fafc;
+  color: #f4f4f5;
 }
 
 :global([data-admin-theme="dark"]) .liveSiteLink,
 :global([data-admin-theme="dark"]) .portalReturnLink {
-  background: #1e293b;
-  border-color: #334155;
-  color: #cbd5e1;
+  background: #18181c;
+  border-color: #27272a;
+  color: #d4d4d8;
 }
 
 .badge {

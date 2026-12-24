@@ -11,21 +11,24 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { useAdminTheme } from "@/components/admin/AdminThemeContext";
 import { inquiryRepository } from "@/lib/dal/inquiry-repository";
 import type { InquiryItem, InquiryStatus } from "@/lib/dal/types";
 import styles from "../admin.module.css";
 
 type DivisionTab = "all" | "construction" | "ready_mix" | "hardware" | "ai_assistant";
 
-const COLUMNS: { id: InquiryStatus; title: string; color: string; bg: string }[] = [
-  { id: "new", title: "New / Inbox", color: "#0284c7", bg: "#f0f9ff" },
-  { id: "in_review", title: "In Review / Technical", color: "#d97706", bg: "#fffbeb" },
-  { id: "quoted", title: "Quoted / Proposal", color: "#7c3aed", bg: "#f5f3ff" },
-  { id: "won", title: "Won", color: "#16a34a", bg: "#f0fdf4" },
-  { id: "closed", title: "Closed / Archived", color: "#64748b", bg: "#f8fafc" },
+const COLUMNS: { id: InquiryStatus; title: string; color: string; bg: string; darkBg: string }[] = [
+  { id: "new", title: "New / Inbox", color: "#38bdf8", bg: "#f0f9ff", darkBg: "#0e0e12" },
+  { id: "in_review", title: "In Review / Technical", color: "#f59e0b", bg: "#fffbeb", darkBg: "#0e0e12" },
+  { id: "quoted", title: "Quoted / Proposal", color: "#a78bfa", bg: "#f5f3ff", darkBg: "#0e0e12" },
+  { id: "won", title: "Won", color: "#4ade80", bg: "#f0fdf4", darkBg: "#0e0e12" },
+  { id: "closed", title: "Closed / Archived", color: "#71717a", bg: "#f8fafc", darkBg: "#0e0e12" },
 ];
 
 export default function AdminInquiriesJiraPage() {
+  const { theme } = useAdminTheme();
+  const isDark = theme === "dark";
   const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
   const [viewMode, setViewMode] = useState<"board" | "table">("board");
   const [activeTab, setActiveTab] = useState<DivisionTab>("all");
@@ -197,9 +200,30 @@ export default function AdminInquiriesJiraPage() {
                   fontSize: 12.5,
                   fontWeight: 600,
                   border: "1px solid",
-                  borderColor: activeTab === tab.id ? "#310e54" : "#e2e8f0",
-                  background: activeTab === tab.id ? "#ede9fe" : "#ffffff",
-                  color: activeTab === tab.id ? "#310e54" : "#475569",
+                  borderColor:
+                    activeTab === tab.id
+                      ? isDark
+                        ? "#7c3aed"
+                        : "#310e54"
+                      : isDark
+                      ? "#27272a"
+                      : "#e2e8f0",
+                  background:
+                    activeTab === tab.id
+                      ? isDark
+                        ? "rgba(124, 58, 237, 0.18)"
+                        : "#ede9fe"
+                      : isDark
+                      ? "#141418"
+                      : "#ffffff",
+                  color:
+                    activeTab === tab.id
+                      ? isDark
+                        ? "#e9d5ff"
+                        : "#310e54"
+                      : isDark
+                      ? "#a1a1aa"
+                      : "#475569",
                   cursor: "pointer",
                 }}
               >
@@ -211,7 +235,15 @@ export default function AdminInquiriesJiraPage() {
           {/* Right Controls: Search & Board / Table Switcher */}
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {/* View Switcher */}
-            <div style={{ display: "flex", background: "#ffffff", borderRadius: 6, padding: 3, border: "1px solid #cbd5e1" }}>
+            <div
+              style={{
+                display: "flex",
+                background: isDark ? "#141418" : "#ffffff",
+                borderRadius: 6,
+                padding: 3,
+                border: `1px solid ${isDark ? "#27272a" : "#cbd5e1"}`,
+              }}
+            >
               <button
                 type="button"
                 onClick={() => setViewMode("board")}
@@ -303,9 +335,9 @@ export default function AdminInquiriesJiraPage() {
                   onDragOver={handleDragOver}
                   onDrop={(e) => handleDrop(e, col.id)}
                   style={{
-                    background: col.bg,
+                    background: isDark ? col.darkBg : col.bg,
                     borderRadius: 10,
-                    border: `1.5px dashed ${col.color}40`,
+                    border: `1.5px dashed ${col.color}${isDark ? "45" : "40"}`,
                     padding: 12,
                     display: "flex",
                     flexDirection: "column",
@@ -321,7 +353,7 @@ export default function AdminInquiriesJiraPage() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       paddingBottom: 8,
-                      borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
+                      borderBottom: `1px solid ${isDark ? "#1f1f23" : "rgba(0, 0, 0, 0.06)"}`,
                       flexShrink: 0,
                     }}
                   >
@@ -334,7 +366,7 @@ export default function AdminInquiriesJiraPage() {
                           background: col.color,
                         }}
                       />
-                      <span style={{ fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
+                      <span style={{ fontSize: 13, fontWeight: 700, color: isDark ? "#f4f4f5" : "#0f172a" }}>
                         {col.title}
                       </span>
                     </div>
@@ -344,7 +376,7 @@ export default function AdminInquiriesJiraPage() {
                         fontWeight: 700,
                         padding: "2px 7px",
                         borderRadius: 999,
-                        background: "#ffffff",
+                        background: isDark ? "#18181c" : "#ffffff",
                         color: col.color,
                         border: `1px solid ${col.color}40`,
                       }}
@@ -370,10 +402,10 @@ export default function AdminInquiriesJiraPage() {
                           padding: 24,
                           textAlign: "center",
                           fontSize: 12,
-                          color: "#94a3b8",
+                          color: isDark ? "#71717a" : "#94a3b8",
                           borderRadius: 6,
-                          border: "1px dashed #cbd5e1",
-                          background: "rgba(255, 255, 255, 0.5)",
+                          border: `1px dashed ${isDark ? "#27272a" : "#cbd5e1"}`,
+                          background: isDark ? "#141418" : "rgba(255, 255, 255, 0.5)",
                         }}
                       >
                         Drop leads here
@@ -385,11 +417,11 @@ export default function AdminInquiriesJiraPage() {
                           draggable
                           onDragStart={(e) => handleDragStart(e, inq.id)}
                           style={{
-                            background: "#ffffff",
+                            background: isDark ? "#141418" : "#ffffff",
                             borderRadius: 8,
                             padding: 12,
-                            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
-                            border: "1px solid #e2e8f0",
+                            boxShadow: isDark ? "0 1px 3px rgba(0, 0, 0, 0.45)" : "0 1px 3px rgba(0, 0, 0, 0.08)",
+                            border: `1px solid ${isDark ? "#232329" : "#e2e8f0"}`,
                             cursor: "grab",
                             display: "flex",
                             flexDirection: "column",
@@ -399,7 +431,7 @@ export default function AdminInquiriesJiraPage() {
                         >
                           {/* Card Top: Ref ID & Division Badge */}
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                            <span style={{ fontSize: 11, fontWeight: 700, color: "#64748b" }}>
+                            <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#a1a1aa" : "#64748b" }}>
                               #{inq.requestId || inq.id.slice(-6)}
                             </span>
                             <span
@@ -408,12 +440,24 @@ export default function AdminInquiriesJiraPage() {
                                 fontWeight: 600,
                                 padding: "2px 6px",
                                 borderRadius: 4,
-                                background: inq.division?.includes("Ready")
+                                background: isDark
+                                  ? inq.division?.includes("Ready")
+                                    ? "rgba(56, 189, 248, 0.15)"
+                                    : inq.division?.includes("Construction")
+                                    ? "rgba(167, 139, 250, 0.16)"
+                                    : "rgba(245, 158, 11, 0.15)"
+                                  : inq.division?.includes("Ready")
                                   ? "#e0f2fe"
                                   : inq.division?.includes("Construction")
                                   ? "#ede9fe"
                                   : "#fef3c7",
-                                color: inq.division?.includes("Ready")
+                                color: isDark
+                                  ? inq.division?.includes("Ready")
+                                    ? "#7dd3fc"
+                                    : inq.division?.includes("Construction")
+                                    ? "#d8b4fe"
+                                    : "#fcd34d"
+                                  : inq.division?.includes("Ready")
                                   ? "#0369a1"
                                   : inq.division?.includes("Construction")
                                   ? "#6b21a8"
@@ -426,11 +470,11 @@ export default function AdminInquiriesJiraPage() {
 
                           {/* Client Name & Estimated Value */}
                           <div>
-                            <span style={{ fontSize: 13, fontWeight: 700, color: "#0f172a", display: "block" }}>
+                            <span style={{ fontSize: 13, fontWeight: 700, color: isDark ? "#f4f4f5" : "#0f172a", display: "block" }}>
                               {inq.name}
                             </span>
                             {inq.estimatedValue && (
-                              <span style={{ fontSize: 11.5, fontWeight: 600, color: "#16a34a" }}>
+                              <span style={{ fontSize: 11.5, fontWeight: 600, color: isDark ? "#4ade80" : "#16a34a" }}>
                                 {inq.estimatedValue.toLocaleString()} AED Est.
                               </span>
                             )}
@@ -441,7 +485,7 @@ export default function AdminInquiriesJiraPage() {
                             style={{
                               margin: 0,
                               fontSize: 11.5,
-                              color: "#475569",
+                              color: isDark ? "#a1a1aa" : "#475569",
                               lineHeight: 1.4,
                               display: "-webkit-box",
                               WebkitLineClamp: 2,
@@ -459,10 +503,10 @@ export default function AdminInquiriesJiraPage() {
                               alignItems: "center",
                               justifyContent: "space-between",
                               paddingTop: 6,
-                              borderTop: "1px solid #f1f5f9",
+                              borderTop: `1px solid ${isDark ? "#232329" : "#f1f5f9"}`,
                             }}
                           >
-                            <span style={{ fontSize: 10.5, color: "#94a3b8" }}>
+                            <span style={{ fontSize: 10.5, color: isDark ? "#71717a" : "#94a3b8" }}>
                               {new Date(inq.createdAt).toLocaleDateString([], { month: "short", day: "numeric" })}
                             </span>
 
@@ -473,11 +517,11 @@ export default function AdminInquiriesJiraPage() {
                                 style={{
                                   padding: "3px 8px",
                                   borderRadius: 4,
-                                  border: "1px solid #cbd5e1",
-                                  background: "#f8fafc",
+                                  border: `1px solid ${isDark ? "#27272a" : "#cbd5e1"}`,
+                                  background: isDark ? "#1c1c22" : "#f8fafc",
                                   fontSize: 11,
                                   fontWeight: 600,
-                                  color: "#310e54",
+                                  color: isDark ? "#e4e4e7" : "#310e54",
                                   cursor: "pointer",
                                 }}
                               >
@@ -497,9 +541,9 @@ export default function AdminInquiriesJiraPage() {
                                   style={{
                                     padding: "3px 6px",
                                     borderRadius: 4,
-                                    border: "1px solid #cbd5e1",
-                                    background: "#ffffff",
-                                    color: "#64748b",
+                                    border: `1px solid ${isDark ? "#27272a" : "#cbd5e1"}`,
+                                    background: isDark ? "#1c1c22" : "#ffffff",
+                                    color: isDark ? "#a1a1aa" : "#64748b",
                                     cursor: "pointer",
                                   }}
                                   title="Advance to next swimlane"
@@ -659,30 +703,31 @@ export default function AdminInquiriesJiraPage() {
           >
             <div
               style={{
-                background: "#ffffff",
+                background: isDark ? "#111114" : "#ffffff",
+                border: `1px solid ${isDark ? "#232329" : "#e2e8f0"}`,
                 borderRadius: 12,
                 width: "100%",
                 maxWidth: 640,
                 maxHeight: "90vh",
                 overflowY: "auto",
-                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.45)",
               }}
             >
               {/* Header */}
               <div
                 style={{
                   padding: "16px 20px",
-                  borderBottom: "1px solid #e2e8f0",
+                  borderBottom: `1px solid ${isDark ? "#232329" : "#e2e8f0"}`,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
                 }}
               >
                 <div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#64748b", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#a1a1aa" : "#64748b", textTransform: "uppercase" }}>
                     Lead Record #{selectedInquiry.requestId || selectedInquiry.id}
                   </span>
-                  <h3 style={{ margin: "2px 0 0", fontSize: 17, fontWeight: 700, color: "#0f172a" }}>
+                  <h3 style={{ margin: "2px 0 0", fontSize: 17, fontWeight: 700, color: isDark ? "#f4f4f5" : "#0f172a" }}>
                     {selectedInquiry.name}
                   </h3>
                 </div>

@@ -268,69 +268,69 @@
 
 /* Dark Mode */
 :global([data-admin-theme="dark"]) .header {
-  background: #0f172a;
-  border-bottom-color: #1e293b;
+  background: #0d0d10;
+  border-bottom-color: #1f1f23;
 }
 
 :global([data-admin-theme="dark"]) .crumbRoot,
 :global([data-admin-theme="dark"]) .pageDescription {
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 
 :global([data-admin-theme="dark"]) .crumbCurrent,
 :global([data-admin-theme="dark"]) .pageTitle {
-  color: #f8fafc;
+  color: #f4f4f5;
 }
 
 :global([data-admin-theme="dark"]) .siteLink {
-  color: #cbd5e1;
+  color: #d4d4d8;
 }
 
 :global([data-admin-theme="dark"]) .siteLink:hover {
-  background: #1e293b;
+  background: #18181c;
   color: #ffffff;
 }
 
 :global([data-admin-theme="dark"]) .iconButton {
-  border-color: #334155;
-  color: #cbd5e1;
+  border-color: #27272a;
+  color: #d4d4d8;
 }
 
 :global([data-admin-theme="dark"]) .iconButton:hover {
-  background: #1e293b;
+  background: #18181c;
   color: #ffffff;
 }
 
 :global([data-admin-theme="dark"]) .notifPopover {
-  background: #0f172a;
-  border-color: #1e293b;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  background: #111114;
+  border-color: #222228;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
 }
 
 :global([data-admin-theme="dark"]) .notifHeader,
 :global([data-admin-theme="dark"]) .notifItem {
-  border-bottom-color: #1e293b;
+  border-bottom-color: #1f1f23;
 }
 
 :global([data-admin-theme="dark"]) .notifTitle,
 :global([data-admin-theme="dark"]) .notifItemTitle {
-  color: #f8fafc;
+  color: #f4f4f5;
 }
 
 :global([data-admin-theme="dark"]) .notifItemMsg {
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 
 :global([data-admin-theme="dark"]) .notifItem:hover {
-  background: #1e293b;
+  background: #18181c;
 }
 
 :global([data-admin-theme="dark"]) .notifItemUnread {
-  background: rgba(139, 92, 246, 0.14);
+  background: rgba(168, 85, 247, 0.12);
 }
 
 :global([data-admin-theme="dark"]) .notifActionBtn {
-  background: #1e293b;
-  border-color: #334155;
-  color: #cbd5e1;
+  background: #18181c;
+  border-color: #27272a;
+  color: #d4d4d8;
 }
