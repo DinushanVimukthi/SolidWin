@@ -122,3 +122,42 @@ textarea {
 [data-admin-theme="dark"] label {
   color: #d4d4d8 !important;
 }
+
+/* Broad dark-black overrides for inline-styled cards, modals, and text in admin CMS pages */
+[data-admin-theme="dark"] div[style*="background: rgb(255, 255, 255)"],
+[data-admin-theme="dark"] div[style*="background-color: rgb(255, 255, 255)"],
+[data-admin-theme="dark"] div[style*="background: #ffffff"],
+[data-admin-theme="dark"] form[style*="background: rgb(255, 255, 255)"],
+[data-admin-theme="dark"] section[style*="background: rgb(255, 255, 255)"] {
+  background: #111114 !important;
+  border-color: #232329 !important;
+}
+
+[data-admin-theme="dark"] div[style*="background: rgb(248, 250, 252)"],
+[data-admin-theme="dark"] div[style*="background: rgb(241, 245, 249)"],
+[data-admin-theme="dark"] div[style*="background: #f8fafc"],
+[data-admin-theme="dark"] div[style*="background: #f1f5f9"] {
+  background: #16161a !important;
+  border-color: #27272a !important;
+}
+
+[data-admin-theme="dark"] button[style*="background: rgb(255, 255, 255)"],
+[data-admin-theme="dark"] button[style*="background: rgb(248, 250, 252)"],
+[data-admin-theme="dark"] button[style*="background: #ffffff"],
+[data-admin-theme="dark"] button[style*="background: #f8fafc"] {
+  background: #18181c !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+[data-admin-theme="dark"] [style*="color: rgb(15, 23, 42)"],
+[data-admin-theme="dark"] [style*="color: #0f172a"] {
+  color: #f4f4f5 !important;
+}
+
+[data-admin-theme="dark"] [style*="color: rgb(51, 65, 85)"],
+[data-admin-theme="dark"] [style*="color: rgb(71, 85, 105)"],
+[data-admin-theme="dark"] [style*="color: #334155"],
+[data-admin-theme="dark"] [style*="color: #475569"] {
+  color: #a1a1aa !important;
+}

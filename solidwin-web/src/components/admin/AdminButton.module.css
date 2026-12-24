@@ -66,3 +66,21 @@
   background: #fee2e2;
   border-color: #fca5a5;
 }
+
+/* Dark Mode */
+:global([data-admin-theme="dark"]) .secondary {
+  background: #18181c;
+  border-color: #27272a;
+  color: #f4f4f5;
+}
+
+:global([data-admin-theme="dark"]) .secondary:hover:not(:disabled) {
+  background: #232329;
+  border-color: #3f3f46;
+}
+
+:global([data-admin-theme="dark"]) .danger {
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}

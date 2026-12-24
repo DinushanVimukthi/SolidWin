@@ -906,3 +906,82 @@
   justify-content: space-between;
 }
 
+/* Dark Mode */
+:global([data-admin-theme="dark"]) .card,
+:global([data-admin-theme="dark"]) .drawer,
+:global([data-admin-theme="dark"]) .statusMenu {
+  background: #111114;
+  border-color: #222228;
+}
+
+:global([data-admin-theme="dark"]) .header,
+:global([data-admin-theme="dark"]) .toolbar,
+:global([data-admin-theme="dark"]) .drawerHeader,
+:global([data-admin-theme="dark"]) .drawerFooter {
+  background: #0d0d10;
+  border-color: #1f1f23;
+}
+
+:global([data-admin-theme="dark"]) .cardTitle,
+:global([data-admin-theme="dark"]) .statPillStrong,
+:global([data-admin-theme="dark"]) .clientName,
+:global([data-admin-theme="dark"]) .emptyTitle,
+:global([data-admin-theme="dark"]) .drawerHeroName,
+:global([data-admin-theme="dark"]) .specValue {
+  color: #f4f4f5;
+}
+
+:global([data-admin-theme="dark"]) .cardSubtitle,
+:global([data-admin-theme="dark"]) .statPill,
+:global([data-admin-theme="dark"]) .filterTab,
+:global([data-admin-theme="dark"]) .clientContact,
+:global([data-admin-theme="dark"]) .messageSnippet,
+:global([data-admin-theme="dark"]) .emptySub,
+:global([data-admin-theme="dark"]) .drawerHeroContacts,
+:global([data-admin-theme="dark"]) .sectionTitle {
+  color: #a1a1aa;
+}
+
+:global([data-admin-theme="dark"]) .statPill,
+:global([data-admin-theme="dark"]) .searchBox,
+:global([data-admin-theme="dark"]) .filterTabActive,
+:global([data-admin-theme="dark"]) .reqBadge,
+:global([data-admin-theme="dark"]) .channelPill,
+:global([data-admin-theme="dark"]) .iconBtn,
+:global([data-admin-theme="dark"]) .inspectBtn,
+:global([data-admin-theme="dark"]) .drawerHero,
+:global([data-admin-theme="dark"]) .drawerActionLink,
+:global([data-admin-theme="dark"]) .specCard,
+:global([data-admin-theme="dark"]) .messageBox,
+:global([data-admin-theme="dark"]) .noteItem {
+  background: #18181c;
+  border-color: #27272a;
+  color: #e4e4e7;
+}
+
+:global([data-admin-theme="dark"]) .table th {
+  background: #16161a;
+  color: #a1a1aa;
+  border-bottom-color: #27272a;
+}
+
+:global([data-admin-theme="dark"]) .table td {
+  color: #e4e4e7;
+  border-bottom-color: #1f1f23;
+}
+
+:global([data-admin-theme="dark"]) .row:hover td {
+  background-color: #18181c;
+}
+
+:global([data-admin-theme="dark"]) .searchInput,
+:global([data-admin-theme="dark"]) .statusOption {
+  color: #f4f4f5;
+}
+
+:global([data-admin-theme="dark"]) .statusOption:hover,
+:global([data-admin-theme="dark"]) .filterTab:hover {
+  background: #232329;
+  color: #ffffff;
+}
+
