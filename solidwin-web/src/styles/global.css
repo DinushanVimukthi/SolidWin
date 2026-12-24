@@ -143,11 +143,39 @@ textarea {
 
 [data-admin-theme="dark"] button[style*="background: rgb(255, 255, 255)"],
 [data-admin-theme="dark"] button[style*="background: rgb(248, 250, 252)"],
+[data-admin-theme="dark"] button[style*="background: rgb(241, 245, 249)"],
 [data-admin-theme="dark"] button[style*="background: #ffffff"],
-[data-admin-theme="dark"] button[style*="background: #f8fafc"] {
+[data-admin-theme="dark"] button[style*="background: #f8fafc"],
+[data-admin-theme="dark"] button[style*="background: #f1f5f9"],
+[data-admin-theme="dark"] a[style*="background: rgb(255, 255, 255)"],
+[data-admin-theme="dark"] a[style*="background: rgb(248, 250, 252)"] {
   background: #18181c !important;
   border-color: #27272a !important;
   color: #e4e4e7 !important;
+}
+
+[data-admin-theme="dark"] button[style*="background: rgb(237, 233, 254)"],
+[data-admin-theme="dark"] button[style*="background: rgb(245, 243, 255)"],
+[data-admin-theme="dark"] span[style*="background: rgb(237, 233, 254)"],
+[data-admin-theme="dark"] span[style*="background: rgb(245, 243, 255)"] {
+  background: rgba(124, 58, 237, 0.18) !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  color: #e9d5ff !important;
+}
+
+[data-admin-theme="dark"] span[style*="background: rgb(241, 245, 249)"],
+[data-admin-theme="dark"] span[style*="background: rgb(248, 250, 252)"],
+[data-admin-theme="dark"] span[style*="background: rgb(255, 255, 255)"] {
+  background: #18181c !important;
+  border-color: #27272a !important;
+  color: #d4d4d8 !important;
+}
+
+[data-admin-theme="dark"] [style*="border: 1px solid rgb(226, 232, 240)"],
+[data-admin-theme="dark"] [style*="border: 1px solid rgb(203, 213, 225)"],
+[data-admin-theme="dark"] [style*="border-bottom: 1px solid rgb(226, 232, 240)"],
+[data-admin-theme="dark"] [style*="border-top: 1px solid rgb(241, 245, 249)"] {
+  border-color: #232329 !important;
 }
 
 [data-admin-theme="dark"] [style*="color: rgb(15, 23, 42)"],
@@ -157,6 +185,7 @@ textarea {
 
 [data-admin-theme="dark"] [style*="color: rgb(51, 65, 85)"],
 [data-admin-theme="dark"] [style*="color: rgb(71, 85, 105)"],
+[data-admin-theme="dark"] [style*="color: rgb(100, 116, 139)"],
 [data-admin-theme="dark"] [style*="color: #334155"],
 [data-admin-theme="dark"] [style*="color: #475569"] {
   color: #a1a1aa !important;

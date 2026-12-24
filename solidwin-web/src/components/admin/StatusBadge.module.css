@@ -69,3 +69,35 @@
 .closed .dot {
   background: #64748b;
 }
+
+/* Dark Mode */
+:global([data-admin-theme="dark"]) .new {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+:global([data-admin-theme="dark"]) .in_review,
+:global([data-admin-theme="dark"]) .in_progress {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+:global([data-admin-theme="dark"]) .quoted {
+  background: rgba(167, 139, 250, 0.15);
+  color: #d8b4fe;
+  border-color: rgba(167, 139, 250, 0.32);
+}
+
+:global([data-admin-theme="dark"]) .won {
+  background: rgba(74, 222, 128, 0.14);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+:global([data-admin-theme="dark"]) .closed {
+  background: #18181c;
+  color: #a1a1aa;
+  border-color: #27272a;
+}
