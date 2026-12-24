@@ -116,15 +116,16 @@ export function FloatingAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       sender: "bot",
-      text: `Hello! I am the Solidwin AI Technical Assistant.
-I have access to Solidwin's official knowledge base (synced live every 5 minutes), covering:
-- **Ready-Mix Concrete:** Grades G15 through G45, batching limits, and delivery zones.
-- **Masonry & Pavement:** 100mm, 150mm, 200mm blocks and 60mm/80mm interlocking pavers.
-- **Equipment Rentals:** 32m concrete boom pumps, 20T CAT excavators, rollers, and generators.
-- **Calculators & Estimators:** Block counts, plaster/paint requirements, and pour volume calculations.
-- **Project Case Studies & ISO Accreditations.**
+      text: `Hi there! 👋 I'm Solidwin's Project Assistant, here to help you plan and build with confidence.
 
-How may I assist your project today? You can also request a callback by clicking **Request Call** above.`,
+I can help you with:
+- **Ready-Mix Concrete:** Picking the right mix, quantities, and scheduling delivery to your site.
+- **Blocks & Pavers:** Choosing wall blocks or interlocking pavers for your space.
+- **Machinery & Equipment:** Booking concrete pumps, excavators, rollers, and generators.
+- **Quick Estimates:** Figuring out how much concrete, blocks, plaster, or paint you'll need.
+- **Our Past Work:** Exploring completed projects and quality standards.
+
+What are you working on today? If you'd rather speak with our team directly, just tap **Request Call** above!`,
     },
   ]);
   const [queryInput, setQueryInput] = useState("");
