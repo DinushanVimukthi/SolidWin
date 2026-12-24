@@ -284,7 +284,7 @@ What are you working on today? If you'd rather speak with our team directly, jus
                 </span>
               </div>
               <span className={styles.popupSub}>
-                Synced with system data every 5m
+                Ready to help with your project
               </span>
             </div>
             <button
@@ -502,11 +502,12 @@ What are you working on today? If you'd rather speak with our team directly, jus
         aria-expanded={isOpen}
         aria-label="Open Solidwin AI Chatbot"
       >
-        <span className={styles.floatIcon} style={{ display: "inline-flex", alignItems: "center" }}>
-          {isOpen ? <X size={20} /> : <Bot size={22} />}
+        <span className={styles.floatIcon}>
+          {isOpen ? <X size={18} strokeWidth={2.5} /> : <Sparkles size={18} strokeWidth={2.3} />}
         </span>
         <span className={styles.floatText}>
-          {isOpen ? "Close" : "Solidwin AI"}
+          <span>{isOpen ? "Close Chat" : "Ask Solidwin"}</span>
+          {!isOpen && <span className={styles.floatSub}>Project Assistant</span>}
         </span>
         {!isOpen && <span className={styles.onlineDot} />}
       </button>
