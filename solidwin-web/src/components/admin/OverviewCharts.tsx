@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useAdminTheme } from "./AdminThemeContext";
 
 export interface DivisionSlice {
   name: string;
@@ -21,6 +22,8 @@ interface DivisionPieChartProps {
 }
 
 export function DivisionPieChart({ slices, total }: DivisionPieChartProps) {
+  const { theme } = useAdminTheme();
+  const isDark = theme === "dark";
   const [hovered, setHovered] = useState<string | null>(null);
 
   const nonZero = slices.filter((s) => s.count > 0);
@@ -63,7 +66,7 @@ export function DivisionPieChart({ slices, total }: DivisionPieChartProps) {
       <div style={{ position: "relative", width: size, height: size, flexShrink: 0 }}>
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Leads by Division Pie Chart">
           {nonZero.length === 0 ? (
-            <circle cx={cx} cy={cy} r={radius} fill="#e2e8f0" />
+            <circle cx={cx} cy={cy} r={radius} fill={isDark ? "#27272a" : "#e2e8f0"} />
           ) : nonZero.length === 1 ? (
             <path
               d={describeArc(-Math.PI / 2, Math.PI * 1.499, radius, innerRadius)}
@@ -82,7 +85,7 @@ export function DivisionPieChart({ slices, total }: DivisionPieChartProps) {
                   key={slice.name}
                   d={describeArc(startAngle, endAngle, isHovered ? radius + 5 : radius, innerRadius)}
                   fill={slice.color}
-                  stroke="#ffffff"
+                  stroke={isDark ? "#111114" : "#ffffff"}
                   strokeWidth={2}
                   style={{ cursor: "pointer", transition: "all 0.15s ease" }}
                   onMouseEnter={() => setHovered(slice.name)}
@@ -107,10 +110,10 @@ export function DivisionPieChart({ slices, total }: DivisionPieChartProps) {
             padding: 12,
           }}
         >
-          <span style={{ fontSize: 24, fontWeight: 800, color: "#0f172a", lineHeight: 1.1 }}>
+          <span style={{ fontSize: 24, fontWeight: 800, color: isDark ? "#f4f4f5" : "#0f172a", lineHeight: 1.1 }}>
             {activeSlice ? activeSlice.count : total}
           </span>
-          <span style={{ fontSize: 11, fontWeight: 600, color: "#64748b", marginTop: 2 }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: isDark ? "#a1a1aa" : "#64748b", marginTop: 2 }}>
             {activeSlice ? `${activeSlice.pct}%` : "Total Leads"}
           </span>
         </div>
@@ -130,7 +133,7 @@ export function DivisionPieChart({ slices, total }: DivisionPieChartProps) {
               gap: 12,
               padding: "6px 10px",
               borderRadius: 8,
-              background: hovered === slice.name ? "#f8fafc" : "transparent",
+              background: hovered === slice.name ? (isDark ? "#18181c" : "#f8fafc") : "transparent",
               cursor: "pointer",
               transition: "background 0.15s ease",
             }}
@@ -145,10 +148,10 @@ export function DivisionPieChart({ slices, total }: DivisionPieChartProps) {
                   flexShrink: 0,
                 }}
               />
-              <span style={{ fontSize: 13, fontWeight: 600, color: "#334155" }}>{slice.name}</span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: isDark ? "#d4d4d8" : "#334155" }}>{slice.name}</span>
             </div>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#0f172a" }}>
-              {slice.count} <span style={{ fontWeight: 500, color: "#64748b" }}>({slice.pct}%)</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: isDark ? "#f4f4f5" : "#0f172a" }}>
+              {slice.count} <span style={{ fontWeight: 500, color: isDark ? "#a1a1aa" : "#64748b" }}>({slice.pct}%)</span>
             </span>
           </div>
         ))}
@@ -162,6 +165,8 @@ interface PipelineBarChartProps {
 }
 
 export function PipelineBarChart({ stages }: PipelineBarChartProps) {
+  const { theme } = useAdminTheme();
+  const isDark = theme === "dark";
   const max = Math.max(...stages.map((s) => s.count), 1);
 
   return (
@@ -171,14 +176,14 @@ export function PipelineBarChart({ stages }: PipelineBarChartProps) {
         return (
           <div key={stage.label} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
-              <span style={{ fontWeight: 600, color: "#334155" }}>{stage.label}</span>
-              <span style={{ fontWeight: 700, color: "#0f172a" }}>{stage.count}</span>
+              <span style={{ fontWeight: 600, color: isDark ? "#d4d4d8" : "#334155" }}>{stage.label}</span>
+              <span style={{ fontWeight: 700, color: isDark ? "#f4f4f5" : "#0f172a" }}>{stage.count}</span>
             </div>
             <div
               style={{
                 height: 10,
                 width: "100%",
-                background: "#f1f5f9",
+                background: isDark ? "#18181c" : "#f1f5f9",
                 borderRadius: 999,
                 overflow: "hidden",
               }}

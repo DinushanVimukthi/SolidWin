@@ -73,3 +73,29 @@
 .description {
   color: #64748b;
 }
+
+/* Dark Mode */
+:global([data-admin-theme="dark"]) .card {
+  background: #111114;
+  border-color: #222228;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+:global([data-admin-theme="dark"]) .card:hover {
+  border-color: #3f3f46;
+}
+
+:global([data-admin-theme="dark"]) .title,
+:global([data-admin-theme="dark"]) .iconWrapper,
+:global([data-admin-theme="dark"]) .trendNeutral,
+:global([data-admin-theme="dark"]) .description {
+  color: #a1a1aa;
+}
+
+:global([data-admin-theme="dark"]) .value {
+  color: #f4f4f5;
+}
+
+:global([data-admin-theme="dark"]) .trendPositive {
+  color: #4ade80;
+}
