@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { parseSessionToken, SSO_COOKIE_NAME, SUPERADMIN_COOKIE_NAME } from "@/lib/auth/sso";
-import { getGarageConfig, uploadToGarage } from "@/lib/storage/garage";
+import { getGarageConfig, uploadToGarage, checkGarageStatus } from "@/lib/storage/garage";
 
 const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15 MB
 const ALLOWED_MIME_PREFIXES = ["image/"];
@@ -32,6 +32,14 @@ async function isAuthorizedAdmin(): Promise<boolean> {
 function isAllowedMime(mime: string): boolean {
   if (ALLOWED_EXACT_MIMES.has(mime)) return true;
   return ALLOWED_MIME_PREFIXES.some((prefix) => mime.startsWith(prefix));
+}
+
+export async function GET() {
+  if (!(await isAuthorizedAdmin())) {
+    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  }
+  const status = await checkGarageStatus();
+  return NextResponse.json({ ok: status.configured && status.bucketReachable, ...status });
 }
 
 export async function POST(req: Request) {

@@ -1,4 +1,4 @@
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, HeadBucketCommand } from "@aws-sdk/client-s3";
 import crypto from "node:crypto";
 
 export interface GarageConfig {
@@ -92,4 +92,43 @@ export async function uploadToGarage(params: {
     key,
     url: `${config.publicUrl}/${key}`,
   };
+}
+
+export async function checkGarageStatus() {
+  const missing = [
+    !process.env.GARAGE_S3_ENDPOINT?.trim() && "GARAGE_S3_ENDPOINT",
+    !process.env.GARAGE_S3_BUCKET?.trim() && "GARAGE_S3_BUCKET",
+    !process.env.GARAGE_S3_ACCESS_KEY?.trim() && "GARAGE_S3_ACCESS_KEY",
+    !process.env.GARAGE_S3_SECRET_KEY?.trim() && "GARAGE_S3_SECRET_KEY",
+  ].filter(Boolean) as string[];
+
+  const config = getGarageConfig();
+  if (!config) {
+    return { configured: false, missing, bucketReachable: false };
+  }
+
+  try {
+    const client = getS3Client(config);
+    await client.send(new HeadBucketCommand({ Bucket: config.bucket }));
+    return {
+      configured: true,
+      missing: [],
+      bucketReachable: true,
+      endpoint: config.endpoint,
+      region: config.region,
+      bucket: config.bucket,
+      publicUrl: config.publicUrl,
+    };
+  } catch (err) {
+    return {
+      configured: true,
+      missing: [],
+      bucketReachable: false,
+      endpoint: config.endpoint,
+      region: config.region,
+      bucket: config.bucket,
+      publicUrl: config.publicUrl,
+      error: err instanceof Error ? err.message : "Failed to reach Garage bucket",
+    };
+  }
 }
