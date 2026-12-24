@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { uploadFileToGarage } from "@/lib/storage/upload-client";
 import Link from "next/link";
 import {
   FileText,
@@ -78,7 +79,7 @@ export default function AdminDocumentsPage() {
     setIsModalOpen(true);
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -87,17 +88,26 @@ export default function AdminDocumentsPage() {
         ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
         : `${Math.round(file.size / 1024)} KB`;
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result as string;
+    const toastId = toast.loading("Uploading document to Garage CDN...");
+    try {
+      const result = await uploadFileToGarage(file, {
+        folder: "documents",
+        filename: file.name,
+      });
       setFormData((prev) => ({
         ...prev,
         fileName: file.name,
         fileSize: sizeFormatted,
-        fileUrl: dataUrl,
+        fileUrl: result.url,
       }));
-    };
-    reader.readAsDataURL(file);
+      if (result.isFallback) {
+        toast.warning("Garage S3 is not configured locally — saved inline preview.", { id: toastId });
+      } else {
+        toast.success("Document uploaded to Garage CDN", { id: toastId });
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to upload document", { id: toastId });
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {

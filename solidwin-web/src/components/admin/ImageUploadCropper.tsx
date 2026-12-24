@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import { uploadFileToGarage } from "@/lib/storage/upload-client";
 import {
   UploadCloud,
   Crop,
@@ -34,8 +35,9 @@ interface ImageUploadCropperProps {
   label: string;
   helperText?: string;
   value?: string;
-  onChange: (dataUrl: string) => void;
+  onChange: (url: string) => void;
   defaultPresetId?: string;
+  folder?: string;
   required?: boolean;
 }
 
@@ -45,6 +47,7 @@ export function ImageUploadCropper({
   value,
   onChange,
   defaultPresetId = "16-9",
+  folder = "projects",
   required = false,
 }: ImageUploadCropperProps) {
   const [isCropperOpen, setIsCropperOpen] = useState(false);
@@ -136,7 +139,7 @@ export function ImageUploadCropper({
                 fill
                 sizes="90px"
                 style={{ objectFit: "cover" }}
-                unoptimized={value.startsWith("data:")}
+                unoptimized={value.startsWith("data:") || value.startsWith("http")}
               />
             </div>
 
@@ -255,9 +258,10 @@ export function ImageUploadCropper({
         <CropEditorModal
           imageSrc={rawImageSrc}
           defaultPresetId={defaultPresetId}
+          folder={folder}
           onClose={() => setIsCropperOpen(false)}
-          onConfirm={(croppedDataUrl) => {
-            onChange(croppedDataUrl);
+          onConfirm={(uploadedUrl) => {
+            onChange(uploadedUrl);
             setIsCropperOpen(false);
           }}
         />
@@ -269,13 +273,15 @@ export function ImageUploadCropper({
 interface CropEditorModalProps {
   imageSrc: string;
   defaultPresetId: string;
+  folder: string;
   onClose: () => void;
-  onConfirm: (dataUrl: string) => void;
+  onConfirm: (url: string) => void;
 }
 
 function CropEditorModal({
   imageSrc,
   defaultPresetId,
+  folder,
   onClose,
   onConfirm,
 }: CropEditorModalProps) {
@@ -286,6 +292,7 @@ function CropEditorModal({
   const [rotation, setRotation] = useState(0);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const dragStartRef = useRef({ x: 0, y: 0 });
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -446,9 +453,35 @@ function CropEditorModal({
     oCtx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
     oCtx.restore();
 
-    // Export as high quality WebP/JPEG
-    const resultUrl = offscreen.toDataURL("image/webp", 0.92);
-    onConfirm(resultUrl);
+    // Export as high quality WebP blob and upload to Garage CDN
+    setUploading(true);
+    offscreen.toBlob(
+      async (blob) => {
+        if (!blob) {
+          setUploading(false);
+          toast.error("Failed to process cropped image.");
+          return;
+        }
+        try {
+          const result = await uploadFileToGarage(blob, {
+            folder,
+            filename: `${folder}-${activePreset.id}.webp`,
+          });
+          if (result.isFallback) {
+            toast.warning("Garage S3 is not configured locally — saved inline preview.");
+          } else {
+            toast.success("Image uploaded to Garage CDN");
+          }
+          onConfirm(result.url);
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : "Failed to upload image");
+        } finally {
+          setUploading(false);
+        }
+      },
+      "image/webp",
+      0.92
+    );
   };
 
   return (
@@ -678,6 +711,7 @@ function CropEditorModal({
           <button
             type="button"
             onClick={handleApplyCrop}
+            disabled={uploading}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -685,15 +719,20 @@ function CropEditorModal({
               padding: "8px 20px",
               borderRadius: 6,
               border: "1px solid #310e54",
-              background: "#310e54",
+              background: uploading ? "#6b21a8" : "#310e54",
               color: "#ffffff",
               fontSize: 13,
               fontWeight: 600,
-              cursor: "pointer",
+              cursor: uploading ? "wait" : "pointer",
+              opacity: uploading ? 0.8 : 1,
             }}
           >
             <Check size={16} />
-            <span>Apply Crop &amp; Save ({activePreset.targetWidth}×{activePreset.targetHeight})</span>
+            <span>
+              {uploading
+                ? "Uploading to CDN..."
+                : `Apply Crop & Save (${activePreset.targetWidth}×${activePreset.targetHeight})`}
+            </span>
           </button>
         </div>
       </div>

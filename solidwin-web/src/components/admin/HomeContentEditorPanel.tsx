@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Plus, Trash2, Save, RotateCcw, LayoutTemplate } from "lucide-react";
+import { ImageUploadCropper } from "@/components/admin/ImageUploadCropper";
 import {
   useSiteContent,
   type HeroSlideConfig,
@@ -114,6 +115,7 @@ export function HomeContentEditorPanel({ onNotify }: HomeContentEditorPanelProps
                 alt={slide.alt || slide.title}
                 fill
                 sizes="180px"
+                unoptimized={(slide.image || "").startsWith("data:") || (slide.image || "").startsWith("http")}
                 style={{ objectFit: "cover" }}
               />
             </div>
@@ -152,15 +154,14 @@ export function HomeContentEditorPanel({ onNotify }: HomeContentEditorPanelProps
                   style={{ width: "100%", padding: "7px 10px", borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}
                 />
               </div>
-              <div>
-                <label style={{ fontSize: 11.5, fontWeight: 600, color: "#475569", display: "block", marginBottom: 4 }}>
-                  Image URL
-                </label>
-                <input
-                  type="text"
+              <div style={{ gridColumn: "1 / -1" }}>
+                <ImageUploadCropper
+                  label="Slide Image"
+                  helperText="Upload & crop to 16:9 Landscape (1200×675 px) — hosted via Garage CDN"
                   value={slide.image}
-                  onChange={(e) => handleSlideChange(idx, "image", e.target.value)}
-                  style={{ width: "100%", padding: "7px 10px", borderRadius: 6, border: "1px solid #cbd5e1", fontSize: 13 }}
+                  folder="carousel"
+                  defaultPresetId="16-9"
+                  onChange={(url) => handleSlideChange(idx, "image", url)}
                 />
               </div>
               <div>
