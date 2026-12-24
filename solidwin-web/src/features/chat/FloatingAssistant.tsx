@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bot, X, Sparkles, Send } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { inquiryRepository } from "@/lib/dal/inquiry-repository";
+import { pushAdminNotification } from "@/lib/admin/notifications";
 import styles from "./FloatingAssistant.module.css";
 
 type AssistantTab = "guidance" | "ai-chat" | "lead-capture";
@@ -225,6 +227,15 @@ How may I assist your project today? You can also request a callback by clicking
 
       if (res.ok) {
         const data = await res.json();
+        if (data.createdInquiry) {
+          inquiryRepository.cacheInquiryLocally(data.createdInquiry);
+          pushAdminNotification({
+            title: "New AI Assistant Lead",
+            message: `${leadName} (${leadType}) registered via AI chatbot.`,
+            type: "info",
+            href: "/admin/inquiries",
+          });
+        }
         setLeadSubmitted(data.leadRef || `SW-LEAD-${Math.floor(100000 + Math.random() * 900000)}`);
       } else {
         setLeadSubmitted(`SW-LEAD-${Math.floor(100000 + Math.random() * 900000)}`);

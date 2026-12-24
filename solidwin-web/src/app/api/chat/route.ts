@@ -26,6 +26,7 @@ export async function POST(req: Request) {
 
     let leadLogged = false;
     let leadRef: string | null = null;
+    let createdInquiry = null;
 
     // 1. If an inquiry / callback lead is submitted alongside the chat, record to Inquiry Board
     if (inquiryLead && inquiryLead.name && inquiryLead.phone) {
@@ -46,6 +47,7 @@ export async function POST(req: Request) {
       });
       leadLogged = true;
       leadRef = created.requestId || created.id;
+      createdInquiry = created;
     }
 
     // 2. Fetch the latest system knowledge base stored on disk in src/data/solidwin-knowledge-base.md
@@ -100,6 +102,7 @@ ${knowledgeBase}
               reply,
               leadLogged,
               leadRef,
+              createdInquiry,
               source: "chatgpt",
               knowledgeTimestamp: new Date().toISOString(),
             });
@@ -119,6 +122,7 @@ ${knowledgeBase}
       reply,
       leadLogged,
       leadRef,
+      createdInquiry,
       source: "solidwin_knowledge_engine",
       knowledgeTimestamp: new Date().toISOString(),
     });

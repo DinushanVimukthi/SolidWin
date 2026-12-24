@@ -133,7 +133,7 @@ class FirebaseInquiryRepository implements IInquiryRepository {
   }
 
   async getAll(): Promise<InquiryItem[]> {
-    if (db && typeof window !== "undefined") {
+    if (db) {
       try {
         const colRef = collection(db, COLLECTION_NAME);
         const q = query(colRef, orderBy("createdAt", "desc"));
@@ -214,7 +214,7 @@ class FirebaseInquiryRepository implements IInquiryRepository {
       details: `New inquiry submitted from source '${newInquiry.source}'.`,
     });
 
-    if (db && typeof window !== "undefined") {
+    if (db) {
       try {
         const colRef = collection(db, COLLECTION_NAME);
         const docRef = await addDoc(colRef, {
@@ -228,6 +228,13 @@ class FirebaseInquiryRepository implements IInquiryRepository {
     }
 
     return newInquiry;
+  }
+
+  cacheInquiryLocally(inquiry: InquiryItem) {
+    if (!this.inMemory.some((i) => i.id === inquiry.id)) {
+      this.inMemory.unshift(inquiry);
+      this.persistLocal();
+    }
   }
 
   async updateStatus(
@@ -254,7 +261,7 @@ class FirebaseInquiryRepository implements IInquiryRepository {
       metadata: { previousStatus: prevStatus, newStatus: status },
     });
 
-    if (db && typeof window !== "undefined" && !id.startsWith("inq-10")) {
+    if (db && !id.startsWith("inq-10")) {
       try {
         const docRef = doc(db, COLLECTION_NAME, id);
         await updateDoc(docRef, {
@@ -295,7 +302,7 @@ class FirebaseInquiryRepository implements IInquiryRepository {
       details: `Added staff note: "${note.substring(0, 60)}${note.length > 60 ? "..." : ""}"`,
     });
 
-    if (db && typeof window !== "undefined" && !id.startsWith("inq-10")) {
+    if (db && !id.startsWith("inq-10")) {
       try {
         const docRef = doc(db, COLLECTION_NAME, id);
         await updateDoc(docRef, {
@@ -327,7 +334,7 @@ class FirebaseInquiryRepository implements IInquiryRepository {
       details: `Lead inquiry deleted from workspace.`,
     });
 
-    if (db && typeof window !== "undefined" && !id.startsWith("inq-10")) {
+    if (db && !id.startsWith("inq-10")) {
       try {
         const docRef = doc(db, COLLECTION_NAME, id);
         await deleteDoc(docRef);
