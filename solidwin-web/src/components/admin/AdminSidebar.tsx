@@ -27,6 +27,7 @@ import {
 import clsx from "clsx";
 import styles from "./AdminSidebar.module.css";
 import { useAdminAuth } from "./AdminAuthGuard";
+import { useAdminTheme } from "./AdminThemeContext";
 
 interface SubNavItem {
   label: string;
@@ -91,6 +92,7 @@ function AdminSidebarInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, logout } = useAdminAuth();
+  const { theme } = useAdminTheme();
   const isSettingsRoute = pathname.startsWith("/admin/settings");
   const activeSettingsTab = searchParams.get("tab") || "general";
   const [settingsExpanded, setSettingsExpanded] = useState(true);
@@ -123,7 +125,7 @@ function AdminSidebarInner() {
       <div className={styles.brandContainer}>
         <Link href="/admin" className={styles.brandLink}>
           <Image
-            src="/logo-on-light.png"
+            src={theme === "dark" ? "/logo.png" : "/logo-on-light.png"}
             alt="Solidwin"
             width={150}
             height={38}

@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { pushAdminNotification } from "@/lib/admin/notifications";
 import {
   Building2,
-  Bell,
   Users,
   ShieldCheck,
-  Check,
   Save,
   Mail,
   Phone,
@@ -17,8 +16,6 @@ import {
   UserPlus,
   X,
   Lock,
-  Palette,
-  LayoutTemplate,
 } from "lucide-react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { ThemeCustomizerPanel } from "@/components/admin/ThemeCustomizerPanel";
@@ -169,7 +166,6 @@ const SECTION_META: Record<SettingsTab, { title: string; description: string }> 
 };
 
 function GenericSettingsInner() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const rawTab = searchParams.get("tab") as SettingsTab | null;
   const resolvedTab: SettingsTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : "general";
@@ -177,16 +173,10 @@ function GenericSettingsInner() {
   const [activeTab, setActiveTab] = useState<SettingsTab>(resolvedTab);
   const [config, setConfig] = useState<WorkspaceConfig>(getInitialConfig);
   const [team, setTeam] = useState<TeamMember[]>(getInitialTeam);
-  const [notification] = useState<string | null>(null);
 
   useEffect(() => {
     setActiveTab(resolvedTab);
   }, [resolvedTab]);
-
-  const handleTabSelect = (tab: SettingsTab) => {
-    setActiveTab(tab);
-    router.replace(`/admin/settings?tab=${tab}`, { scroll: false });
-  };
 
   // Invite modal state
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
@@ -196,6 +186,12 @@ function GenericSettingsInner() {
 
   const showNotify = (msg: string) => {
     toast.success(msg);
+    pushAdminNotification({
+      title: SECTION_META[activeTab].title,
+      message: msg,
+      type: "success",
+      href: `/admin/settings?tab=${activeTab}`,
+    });
   };
 
   const handleSaveConfig = (e: React.FormEvent) => {
@@ -261,157 +257,8 @@ function GenericSettingsInner() {
       />
 
       <div className={styles.pageContainer}>
-        {notification && (
-          <div
-            style={{
-              padding: "12px 18px",
-              borderRadius: 8,
-              background: "#ecfdf5",
-              color: "#065f46",
-              border: "1px solid #a7f3d0",
-              fontWeight: 600,
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-            }}
-          >
-            <Check size={18} />
-            <span>{notification}</span>
-          </div>
-        )}
-
-        {/* Tab Navigation */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, background: "#f1f5f9", padding: 4, borderRadius: 10 }}>
-            <button
-              type="button"
-              onClick={() => handleTabSelect("general")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "8px 16px",
-                borderRadius: 6,
-                border: "none",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                background: activeTab === "general" ? "#ffffff" : "transparent",
-                color: activeTab === "general" ? "#310e54" : "#64748b",
-                boxShadow: activeTab === "general" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-              }}
-            >
-              <Building2 size={15} />
-              <span>General &amp; Company</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabSelect("theme")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "8px 16px",
-                borderRadius: 6,
-                border: "none",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                background: activeTab === "theme" ? "#ffffff" : "transparent",
-                color: activeTab === "theme" ? "#310e54" : "#64748b",
-                boxShadow: activeTab === "theme" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-              }}
-            >
-              <Palette size={15} />
-              <span>Theme &amp; Branding</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabSelect("home")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "8px 16px",
-                borderRadius: 6,
-                border: "none",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                background: activeTab === "home" ? "#ffffff" : "transparent",
-                color: activeTab === "home" ? "#310e54" : "#64748b",
-                boxShadow: activeTab === "home" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-              }}
-            >
-              <LayoutTemplate size={15} />
-              <span>Home &amp; Carousel</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabSelect("routing")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "8px 16px",
-                borderRadius: 6,
-                border: "none",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                background: activeTab === "routing" ? "#ffffff" : "transparent",
-                color: activeTab === "routing" ? "#310e54" : "#64748b",
-                boxShadow: activeTab === "routing" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-              }}
-            >
-              <Bell size={15} />
-              <span>Lead Routing &amp; Alerts</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabSelect("team")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "8px 16px",
-                borderRadius: 6,
-                border: "none",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                background: activeTab === "team" ? "#ffffff" : "transparent",
-                color: activeTab === "team" ? "#310e54" : "#64748b",
-                boxShadow: activeTab === "team" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-              }}
-            >
-              <Users size={15} />
-              <span>Team &amp; Roles</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleTabSelect("security")}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "8px 16px",
-                borderRadius: 6,
-                border: "none",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                background: activeTab === "security" ? "#ffffff" : "transparent",
-                color: activeTab === "security" ? "#310e54" : "#64748b",
-                boxShadow: activeTab === "security" ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
-              }}
-            >
-              <ShieldCheck size={15} />
-              <span>Security &amp; Tenant</span>
-            </button>
-          </div>
-
-          {activeTab !== "team" && activeTab !== "theme" && activeTab !== "home" && (
+        {activeTab !== "team" && activeTab !== "theme" && activeTab !== "home" && (
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
             <button
               type="button"
               onClick={handleSaveConfig}
@@ -429,8 +276,8 @@ function GenericSettingsInner() {
               <Save size={15} />
               <span>Save Changes</span>
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Tab 1: General & Company Profile */}
         {activeTab === "general" && (

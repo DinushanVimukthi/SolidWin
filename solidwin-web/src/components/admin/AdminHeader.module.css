@@ -110,12 +110,13 @@
   color: #0f172a;
 }
 
-.bellButton {
+.iconButton {
   position: relative;
   width: 34px;
   height: 34px;
   border-radius: 8px;
   border: 1px solid #e2e8f0;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -124,9 +125,13 @@
   transition: all 0.15s ease;
 }
 
-.bellButton:hover {
+.iconButton:hover {
   background: #f8fafc;
   color: #0f172a;
+}
+
+.bellWrapper {
+  position: relative;
 }
 
 .bellDot {
@@ -137,4 +142,195 @@
   height: 7px;
   border-radius: 50%;
   background: #2563eb;
+}
+
+.notifPopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  max-width: 90vw;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  z-index: 60;
+}
+
+.notifHeader {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notifTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.notifActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notifActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notifActionBtn:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+.notifList {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.notifEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.notifItem {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.12s ease;
+}
+
+.notifItem:hover {
+  background: #f8fafc;
+}
+
+.notifItemUnread {
+  background: #f5f3ff;
+}
+
+.notifItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notifItemTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.unreadPill {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #310e54;
+  flex-shrink: 0;
+}
+
+.notifItemMsg {
+  margin: 0;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.notifItemTime {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Dark Mode */
+:global([data-admin-theme="dark"]) .header {
+  background: #0f172a;
+  border-bottom-color: #1e293b;
+}
+
+:global([data-admin-theme="dark"]) .crumbRoot,
+:global([data-admin-theme="dark"]) .pageDescription {
+  color: #94a3b8;
+}
+
+:global([data-admin-theme="dark"]) .crumbCurrent,
+:global([data-admin-theme="dark"]) .pageTitle {
+  color: #f8fafc;
+}
+
+:global([data-admin-theme="dark"]) .siteLink {
+  color: #cbd5e1;
+}
+
+:global([data-admin-theme="dark"]) .siteLink:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+:global([data-admin-theme="dark"]) .iconButton {
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+:global([data-admin-theme="dark"]) .iconButton:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+:global([data-admin-theme="dark"]) .notifPopover {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+:global([data-admin-theme="dark"]) .notifHeader,
+:global([data-admin-theme="dark"]) .notifItem {
+  border-bottom-color: #1e293b;
+}
+
+:global([data-admin-theme="dark"]) .notifTitle,
+:global([data-admin-theme="dark"]) .notifItemTitle {
+  color: #f8fafc;
+}
+
+:global([data-admin-theme="dark"]) .notifItemMsg {
+  color: #94a3b8;
+}
+
+:global([data-admin-theme="dark"]) .notifItem:hover {
+  background: #1e293b;
+}
+
+:global([data-admin-theme="dark"]) .notifItemUnread {
+  background: rgba(139, 92, 246, 0.14);
+}
+
+:global([data-admin-theme="dark"]) .notifActionBtn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
 }

@@ -295,3 +295,69 @@
   font-weight: 400;
   color: #64748b;
 }
+
+/* Dark Mode */
+.adminRoot[data-admin-theme="dark"] {
+  background: #0b1120;
+  color: #f1f5f9;
+}
+
+.adminRoot[data-admin-theme="dark"] .adminFooter {
+  border-top-color: #1e293b !important;
+  color: #64748b !important;
+}
+
+.adminRoot[data-admin-theme="dark"] .card,
+.adminRoot[data-admin-theme="dark"] .metricCard {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.adminRoot[data-admin-theme="dark"] .cardHeader {
+  border-bottom-color: #1e293b;
+}
+
+.adminRoot[data-admin-theme="dark"] .cardTitle,
+.adminRoot[data-admin-theme="dark"] .metricValue {
+  color: #f8fafc;
+}
+
+.adminRoot[data-admin-theme="dark"] .cardSubtitle,
+.adminRoot[data-admin-theme="dark"] .metricLabel,
+.adminRoot[data-admin-theme="dark"] .quickActionSub {
+  color: #94a3b8;
+}
+
+.adminRoot[data-admin-theme="dark"] .table th {
+  background: #1e293b;
+  color: #94a3b8;
+  border-bottom-color: #334155;
+}
+
+.adminRoot[data-admin-theme="dark"] .table td {
+  color: #e2e8f0;
+  border-bottom-color: #1e293b;
+}
+
+.adminRoot[data-admin-theme="dark"] .table tr:hover td {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.adminRoot[data-admin-theme="dark"] .quickActionBtn,
+.adminRoot[data-admin-theme="dark"] .actionButton {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.adminRoot[data-admin-theme="dark"] .quickActionBtn:hover,
+.adminRoot[data-admin-theme="dark"] .actionButton:hover {
+  background: #334155;
+  border-color: #475569;
+  color: #ffffff;
+}
+
+.adminRoot[data-admin-theme="dark"] .progressBar {
+  background: #1e293b;
+}

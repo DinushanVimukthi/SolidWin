@@ -104,3 +104,21 @@ textarea {
 .skip-link:focus {
   top: var(--space-4);
 }
+
+/* Admin Dark Mode form & surface overrides */
+[data-admin-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+[data-admin-theme="dark"] textarea,
+[data-admin-theme="dark"] select {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+[data-admin-theme="dark"] input::placeholder,
+[data-admin-theme="dark"] textarea::placeholder {
+  color: #64748b;
+}
+
+[data-admin-theme="dark"] label {
+  color: #cbd5e1 !important;
+}

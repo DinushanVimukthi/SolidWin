@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback } fr
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { AdminSidebar } from "./AdminSidebar";
+import { AdminThemeProvider, useAdminTheme } from "./AdminThemeContext";
 import adminStyles from "@/app/admin/admin.module.css";
 import guardStyles from "./AdminAuthGuard.module.css";
 
@@ -151,29 +152,39 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
         refresh: checkSession,
       }}
     >
-      <div className={adminStyles.adminRoot}>
-        <AdminSidebar />
-        <div className={adminStyles.adminContent}>
-          {children}
-          <footer
-            style={{
-              padding: "8px 32px 14px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              fontSize: "11px",
-              color: "#94a3b8",
-              marginTop: "auto",
-              borderTop: "1px solid #f1f5f9",
-            }}
-          >
-            <span>
-              Authenticated via <strong>EXE Central SSO</strong>
-            </span>
-            <span>Version v0.1.0</span>
-          </footer>
-        </div>
-      </div>
+      <AdminThemeProvider>
+        <AdminThemedShell>{children}</AdminThemedShell>
+      </AdminThemeProvider>
     </AdminAuthContext.Provider>
+  );
+}
+
+function AdminThemedShell({ children }: { children: React.ReactNode }) {
+  const { theme } = useAdminTheme();
+  return (
+    <div className={adminStyles.adminRoot} data-admin-theme={theme}>
+      <AdminSidebar />
+      <div className={adminStyles.adminContent}>
+        {children}
+        <footer
+          className={adminStyles.adminFooter}
+          style={{
+            padding: "8px 32px 14px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontSize: "11px",
+            color: "#94a3b8",
+            marginTop: "auto",
+            borderTop: "1px solid #f1f5f9",
+          }}
+        >
+          <span>
+            Authenticated via <strong>EXE Central SSO</strong>
+          </span>
+          <span>Version v0.1.0</span>
+        </footer>
+      </div>
+    </div>
   );
 }

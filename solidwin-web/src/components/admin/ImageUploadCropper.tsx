@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { uploadFileToGarage } from "@/lib/storage/upload-client";
+import { pushAdminNotification } from "@/lib/admin/notifications";
 import {
   UploadCloud,
   Crop,
@@ -471,6 +472,11 @@ function CropEditorModal({
             toast.warning("Garage S3 is not configured locally — saved inline preview.");
           } else {
             toast.success("Image uploaded to Garage CDN");
+            pushAdminNotification({
+              title: "Media Uploaded",
+              message: `Uploaded ${folder} image to Garage CDN.`,
+              type: "success",
+            });
           }
           onConfirm(result.url);
         } catch (err) {
