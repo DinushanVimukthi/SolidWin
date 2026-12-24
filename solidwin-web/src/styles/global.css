@@ -171,6 +171,34 @@ textarea {
   color: #d4d4d8 !important;
 }
 
+[data-admin-theme="dark"] [style*="background: rgb(236, 253, 245)"],
+[data-admin-theme="dark"] [style*="background: rgb(240, 253, 244)"] {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: #6ee7b7 !important;
+}
+
+[data-admin-theme="dark"] [style*="background: rgb(224, 242, 254)"],
+[data-admin-theme="dark"] [style*="background: rgb(219, 234, 254)"] {
+  background: rgba(56, 189, 248, 0.15) !important;
+  border-color: rgba(56, 189, 248, 0.3) !important;
+  color: #7dd3fc !important;
+}
+
+[data-admin-theme="dark"] [style*="background: rgb(254, 243, 199)"],
+[data-admin-theme="dark"] [style*="background: rgb(255, 251, 235)"] {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #fcd34d !important;
+}
+
+[data-admin-theme="dark"] [style*="background: rgb(254, 242, 242)"],
+[data-admin-theme="dark"] [style*="background: rgb(254, 226, 226)"] {
+  background: rgba(220, 38, 38, 0.14) !important;
+  border-color: rgba(248, 113, 113, 0.3) !important;
+  color: #fca5a5 !important;
+}
+
 [data-admin-theme="dark"] [style*="border: 1px solid rgb(226, 232, 240)"],
 [data-admin-theme="dark"] [style*="border: 1px solid rgb(203, 213, 225)"],
 [data-admin-theme="dark"] [style*="border-bottom: 1px solid rgb(226, 232, 240)"],

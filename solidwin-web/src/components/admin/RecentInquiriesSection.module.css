@@ -985,3 +985,38 @@
   color: #ffffff;
 }
 
+:global([data-admin-theme="dark"]) .liveBadge,
+:global([data-admin-theme="dark"]) .statPipeline,
+:global([data-admin-theme="dark"]) .valueBadge {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+:global([data-admin-theme="dark"]) .statPipeline .statPillStrong {
+  color: #86efac;
+}
+
+:global([data-admin-theme="dark"]) .statUrgent,
+:global([data-admin-theme="dark"]) .priorityUrgent {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: rgba(248, 113, 113, 0.32);
+  color: #fca5a5;
+}
+
+:global([data-admin-theme="dark"]) .statUrgent .statPillStrong {
+  color: #fca5a5;
+}
+
+:global([data-admin-theme="dark"]) .priorityHigh {
+  background: rgba(234, 88, 12, 0.16);
+  border-color: rgba(251, 146, 60, 0.32);
+  color: #fdba74;
+}
+
+:global([data-admin-theme="dark"]) .priorityMedium {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
+}
+

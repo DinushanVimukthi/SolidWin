@@ -289,6 +289,23 @@
   color: #d4d4d8;
 }
 
+:global([data-admin-theme="dark"]) .ssoBadge {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+
+:global([data-admin-theme="dark"]) .badge {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+:global([data-admin-theme="dark"]) .logoutButton {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+
 .badge {
   background: #dbeafe;
   color: #1e40af;
