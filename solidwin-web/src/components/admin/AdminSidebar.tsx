@@ -1,8 +1,9 @@
 "use client";
 
+import { useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   LayoutDashboard,
   Inbox,
@@ -16,16 +17,30 @@ import {
   Search,
   ExternalLink,
   LogOut,
+  ChevronDown,
+  Palette,
+  LayoutTemplate,
+  Bell,
+  Users,
+  ShieldCheck,
 } from "lucide-react";
 import clsx from "clsx";
 import styles from "./AdminSidebar.module.css";
 import { useAdminAuth } from "./AdminAuthGuard";
+
+interface SubNavItem {
+  label: string;
+  href: string;
+  tabKey: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+}
 
 interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
   badge?: string;
+  children?: SubNavItem[];
 }
 
 interface NavGroup {
@@ -55,14 +70,30 @@ const navGroups: NavGroup[] = [
   {
     title: "PORTAL & INTEGRATIONS",
     items: [
-      { label: "Workspace Settings", href: "/admin/settings", icon: Settings },
+      {
+        label: "Workspace Settings",
+        href: "/admin/settings",
+        icon: Settings,
+        children: [
+          { label: "General & Company", href: "/admin/settings?tab=general", tabKey: "general", icon: Building2 },
+          { label: "Theme & Branding", href: "/admin/settings?tab=theme", tabKey: "theme", icon: Palette },
+          { label: "Home & Carousel", href: "/admin/settings?tab=home", tabKey: "home", icon: LayoutTemplate },
+          { label: "Lead Routing & Alerts", href: "/admin/settings?tab=routing", tabKey: "routing", icon: Bell },
+          { label: "Team & Roles", href: "/admin/settings?tab=team", tabKey: "team", icon: Users },
+          { label: "Security & Access", href: "/admin/settings?tab=security", tabKey: "security", icon: ShieldCheck },
+        ],
+      },
     ],
   },
 ];
 
-export function AdminSidebar() {
+function AdminSidebarInner() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { user, logout } = useAdminAuth();
+  const isSettingsRoute = pathname.startsWith("/admin/settings");
+  const activeSettingsTab = searchParams.get("tab") || "general";
+  const [settingsExpanded, setSettingsExpanded] = useState(true);
 
   const isItemActive = (href: string) => {
     if (href === "/admin") return pathname === "/admin";
@@ -94,8 +125,9 @@ export function AdminSidebar() {
           <Image
             src="/logo-on-light.png"
             alt="Solidwin"
-            width={130}
-            height={32}
+            width={150}
+            height={38}
+            unoptimized
             className={styles.brandLogo}
           />
         </Link>
@@ -127,16 +159,53 @@ export function AdminSidebar() {
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const active = isItemActive(item.href);
+                const hasChildren = Boolean(item.children && item.children.length > 0);
+                const expanded = hasChildren && (settingsExpanded || isSettingsRoute);
+
                 return (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={clsx(styles.navLink, active && styles.navLinkActive)}
-                    >
-                      <Icon size={18} className={styles.itemIcon} />
-                      <span className={styles.itemLabel}>{item.label}</span>
-                      {item.badge && <span className={styles.badge}>{item.badge}</span>}
-                    </Link>
+                    {hasChildren ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setSettingsExpanded((prev) => !prev)}
+                          className={clsx(styles.navLink, active && styles.navLinkActive)}
+                          style={{ width: "100%", border: "none", background: active ? undefined : "transparent", cursor: "pointer", textAlign: "left" }}
+                        >
+                          <Icon size={18} className={styles.itemIcon} />
+                          <span className={styles.itemLabel}>{item.label}</span>
+                          <ChevronDown size={15} className={clsx(styles.chevron, expanded && styles.chevronOpen)} />
+                        </button>
+                        {expanded && item.children && (
+                          <ul className={styles.subItemList}>
+                            {item.children.map((sub) => {
+                              const SubIcon = sub.icon;
+                              const subActive = isSettingsRoute && activeSettingsTab === sub.tabKey;
+                              return (
+                                <li key={sub.href}>
+                                  <Link
+                                    href={sub.href}
+                                    className={clsx(styles.subNavLink, subActive && styles.subNavLinkActive)}
+                                  >
+                                    <SubIcon size={15} className={styles.itemIcon} />
+                                    <span className={styles.itemLabel}>{sub.label}</span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={clsx(styles.navLink, active && styles.navLinkActive)}
+                      >
+                        <Icon size={18} className={styles.itemIcon} />
+                        <span className={styles.itemLabel}>{item.label}</span>
+                        {item.badge && <span className={styles.badge}>{item.badge}</span>}
+                      </Link>
+                    )}
                   </li>
                 );
               })}
@@ -194,5 +263,13 @@ export function AdminSidebar() {
         </button>
       </div>
     </aside>
+  );
+}
+
+export function AdminSidebar() {
+  return (
+    <Suspense fallback={<aside className={styles.sidebar} />}>
+      <AdminSidebarInner />
+    </Suspense>
   );
 }

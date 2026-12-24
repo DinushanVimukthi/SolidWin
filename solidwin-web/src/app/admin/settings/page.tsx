@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import {
   Building2,
@@ -136,11 +137,56 @@ function getInitialTeam(): TeamMember[] {
   return DEFAULT_TEAM;
 }
 
-export default function GenericSettingsPage() {
-  const [activeTab, setActiveTab] = useState<"general" | "theme" | "home" | "routing" | "team" | "security">("general");
+type SettingsTab = "general" | "theme" | "home" | "routing" | "team" | "security";
+
+const VALID_TABS: SettingsTab[] = ["general", "theme", "home", "routing", "team", "security"];
+
+const SECTION_META: Record<SettingsTab, { title: string; description: string }> = {
+  general: {
+    title: "General & Company",
+    description: "Manage corporate identity, trade license, contact details, and operating hours.",
+  },
+  theme: {
+    title: "Theme & Branding",
+    description: "Customize corporate colors, typography tokens, and brand appearance across the site.",
+  },
+  home: {
+    title: "Home & Carousel",
+    description: "Manage homepage hero carousel slides, headlines, links, and Garage CDN imagery.",
+  },
+  routing: {
+    title: "Lead Routing & Alerts",
+    description: "Configure division inquiry recipient emails, WhatsApp alerts, and auto-responder replies.",
+  },
+  team: {
+    title: "Team & Roles",
+    description: "Invite administrators and editors and manage Solidwin portal role permissions.",
+  },
+  security: {
+    title: "Security & Access",
+    description: "Configure maintenance mode, search engine indexing, and session timeout policies.",
+  },
+};
+
+function GenericSettingsInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawTab = searchParams.get("tab") as SettingsTab | null;
+  const resolvedTab: SettingsTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : "general";
+
+  const [activeTab, setActiveTab] = useState<SettingsTab>(resolvedTab);
   const [config, setConfig] = useState<WorkspaceConfig>(getInitialConfig);
   const [team, setTeam] = useState<TeamMember[]>(getInitialTeam);
-  const [notification, setNotification] = useState<string | null>(null);
+  const [notification] = useState<string | null>(null);
+
+  useEffect(() => {
+    setActiveTab(resolvedTab);
+  }, [resolvedTab]);
+
+  const handleTabSelect = (tab: SettingsTab) => {
+    setActiveTab(tab);
+    router.replace(`/admin/settings?tab=${tab}`, { scroll: false });
+  };
 
   // Invite modal state
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
@@ -205,11 +251,13 @@ export default function GenericSettingsPage() {
     }
   };
 
+  const currentMeta = SECTION_META[activeTab];
+
   return (
     <>
       <AdminHeader
-        title="Workspace Settings"
-        description="Manage company details, division lead routing, team member access, and workspace preferences."
+        title={`Workspace Settings · ${currentMeta.title}`}
+        description={currentMeta.description}
       />
 
       <div className={styles.pageContainer}>
@@ -234,10 +282,10 @@ export default function GenericSettingsPage() {
 
         {/* Tab Navigation */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-          <div style={{ display: "flex", gap: 6, background: "#f1f5f9", padding: 4, borderRadius: 8 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, background: "#f1f5f9", padding: 4, borderRadius: 10 }}>
             <button
               type="button"
-              onClick={() => setActiveTab("general")}
+              onClick={() => handleTabSelect("general")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -258,7 +306,7 @@ export default function GenericSettingsPage() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("theme")}
+              onClick={() => handleTabSelect("theme")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -279,7 +327,7 @@ export default function GenericSettingsPage() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("home")}
+              onClick={() => handleTabSelect("home")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -300,7 +348,7 @@ export default function GenericSettingsPage() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("routing")}
+              onClick={() => handleTabSelect("routing")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -321,7 +369,7 @@ export default function GenericSettingsPage() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("team")}
+              onClick={() => handleTabSelect("team")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -342,7 +390,7 @@ export default function GenericSettingsPage() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("security")}
+              onClick={() => handleTabSelect("security")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -982,5 +1030,13 @@ export default function GenericSettingsPage() {
         )}
       </div>
     </>
+  );
+}
+
+export default function GenericSettingsPage() {
+  return (
+    <Suspense fallback={<div className={styles.pageContainer}>Loading settings...</div>}>
+      <GenericSettingsInner />
+    </Suspense>
   );
 }
