@@ -150,7 +150,11 @@ function generateGroundedAnswer(
 
   const q = query.toLowerCase();
 
-  if (q.includes("concrete") || q.includes("grade") || q.includes("mix") || q.includes("slump") || q.includes("g30") || q.includes("g35") || q.includes("g25")) {
+  if (/^(hi|hello|hey|good\s*(morning|afternoon|evening))\b/.test(q.trim())) {
+    return `Hi there! 👋 How can I help with your project today? Feel free to ask about our **Ready-Mix Concrete**, **Blocks & Pavers**, **Equipment Rentals**, or **Delivery Zones**—or tap **Request Call** above for a quick callback.`;
+  }
+
+  if (q.includes("concret") || q.includes("ready-mix") || q.includes("readymix") || q.includes("rmc") || q.includes("grade") || q.includes("mix") || q.includes("slump") || q.includes("g30") || q.includes("g35") || q.includes("g25")) {
     return `Solidwin Ready-Mix Concrete Specifications:
 Solidwin operates certified computerized batching plants delivering concrete formulated to BS 8110 and EN 206 standards:
 - **G15 (Blinding/Mass Fill):** 15 N/mm² 28-day cube strength.
@@ -219,13 +223,33 @@ All equipment comes with certified operators, third-party inspection tags, and c
 - **Concrete Mix & Masonry Technical Guide (v1.8)** — Characteristic strengths and testing guidelines.`;
   }
 
-  return `Hello! I am the Solidwin AI Technical Assistant.
-I have access to Solidwin's official knowledge base (synced live every 5 minutes), covering:
-- **Ready-Mix Concrete:** Grades G15 through G45, batching limits, and delivery zones.
-- **Masonry & Pavement:** 100mm, 150mm, 200mm blocks and 60mm/80mm interlocking pavers.
-- **Equipment Rentals:** 32m concrete boom pumps, 20T CAT excavators, rollers, and generators.
-- **Calculators & Estimators:** Block counts, plaster/paint requirements, and pour volume calculations.
-- **Project Case Studies & ISO Accreditations.**
+  if (q.includes("price") || q.includes("cost") || q.includes("quote") || q.includes("rate") || q.includes("budget") || q.includes("contact") || q.includes("call") || q.includes("whatsapp")) {
+    return `Pricing depends on your required grade/quantity and site location. You can get an instant quote or callback in two easy ways:
+- Tap **Request Call** at the top of this chat and our team will call you back shortly.
+- Use our **Request Quote** page for a full project breakdown across Ready-Mix, Construction, or Hardware.`;
+  }
 
-How may I assist your project today? You can also request a callback by clicking Request Call above.`;
+  // Search solidwin-knowledge-base.md sections by keyword overlap before falling back
+  const words = q
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 3);
+  if (words.length > 0 && knowledgeBase) {
+    const sections = knowledgeBase.split(/\n(?=##\s)/);
+    let bestSection = "";
+    let bestScore = 0;
+    for (const sec of sections) {
+      const lower = sec.toLowerCase();
+      const score = words.reduce((acc, w) => (lower.includes(w) ? acc + 1 : acc), 0);
+      if (score > bestScore) {
+        bestScore = score;
+        bestSection = sec.trim();
+      }
+    }
+    if (bestScore > 0 && bestSection) {
+      return bestSection.length > 700 ? `${bestSection.slice(0, 700).trim()}…` : bestSection;
+    }
+  }
+
+  return `I'd love to help with that! Could you share a little more detail—like whether you need **Ready-Mix Concrete**, **Blocks & Pavers**, **Equipment Rentals**, or a **project estimate**? You can also tap **Request Call** above to speak directly with our team.`;
 }
